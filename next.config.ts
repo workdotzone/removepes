@@ -7,7 +7,16 @@ const nextConfig: NextConfig = {
       { source: '/locations/bhayander', destination: '/locations/bhayandar', permanent: true },
       { source: '/locations/mumbai-cst', destination: '/locations/cst', permanent: true },
 
+      // Image URLs used by the previous (Lovable) build of removepest.in
+      { source: '/images/services/:name.webp', destination: '/images/services/:name.png', permanent: true },
+      { source: '/images/hero/banner.webp', destination: '/images/hero/banner.png', permanent: true },
+      { source: '/images/blog/house-mouse.jpg', destination: '/images/services/rodent-control.png', permanent: true },
+
       // Static pages
+      { source: '/index.html', destination: '/', permanent: true },
+      { source: '/services.html', destination: '/services', permanent: true },
+      { source: '/locations.html', destination: '/locations', permanent: true },
+      { source: '/blog.html', destination: '/blog', permanent: true },
       { source: '/about.html', destination: '/about', permanent: true },
       { source: '/contact.html', destination: '/contact', permanent: true },
       { source: '/gallery.html', destination: '/gallery', permanent: true },

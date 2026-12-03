@@ -1,6 +1,7 @@
 import { BUSINESS, SITE_URL } from '../lib/site';
 import { serviceList } from '../lib/services';
 import { locationsByRegion, regionOrder, regions } from '../lib/locations';
+import { blogPosts } from '../content/blog';
 
 export const dynamic = 'force-static';
 
@@ -42,6 +43,10 @@ function build() {
 
 ${services}
 
+## Guides
+
+${blogPosts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`).join('\n')}
+
 ## Key pages
 
 - [Home](${SITE_URL}/)
@@ -49,6 +54,7 @@ ${services}
 - [Service areas](${SITE_URL}/locations)
 - [About](${SITE_URL}/about)
 - [Gallery](${SITE_URL}/gallery)
+- [Blog](${SITE_URL}/blog)
 - [Contact / booking](${SITE_URL}/contact)
 
 ## Service areas

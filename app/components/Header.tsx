@@ -33,6 +33,9 @@ export default function Header() {
             <Link href="/locations" className="px-3 py-2 rounded-md text-sm font-medium text-blue-100 hover:bg-blue-800 transition">
               Service Areas
             </Link>
+            <Link href="/blog" className="px-3 py-2 rounded-md text-sm font-medium text-blue-100 hover:bg-blue-800 transition">
+              Blog
+            </Link>
             <Link href="/gallery" className="px-3 py-2 rounded-md text-sm font-medium text-blue-100 hover:bg-blue-800 transition">
               Gallery
             </Link>
@@ -74,6 +77,9 @@ export default function Header() {
             </Link>
             <Link href="/locations" className="block px-3 py-2 rounded-md text-sm font-medium text-blue-100 hover:bg-blue-800">
               Service Areas
+            </Link>
+            <Link href="/blog" className="block px-3 py-2 rounded-md text-sm font-medium text-blue-100 hover:bg-blue-800">
+              Blog
             </Link>
             <Link href="/gallery" className="block px-3 py-2 rounded-md text-sm font-medium text-blue-100 hover:bg-blue-800">
               Gallery

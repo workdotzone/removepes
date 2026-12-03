@@ -2,6 +2,7 @@ import HeroSection from '../../components/HeroSection';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import SeoArticle from '../../components/SeoArticle';
 import { serviceArticles } from '../../content/services';
+import { blogPosts } from '../../content/blog';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -225,6 +226,21 @@ export default async function ServicePage({
       </section>
 
       {serviceArticles[slug] && <SeoArticle article={serviceArticles[slug]} />}
+
+      {blogPosts.some((p) => p.service.path === path) && (
+        <section className="pb-12 bg-white dark:bg-slate-900">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-xl font-bold text-blue-950 dark:text-white mb-3">Related guides</h2>
+            <ul className="list-disc pl-6 space-y-1">
+              {blogPosts.filter((p) => p.service.path === path).map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`} className="text-blue-600 dark:text-blue-400 hover:underline">{p.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* FAQ */}
       <section className="py-16 bg-gray-50 dark:bg-slate-800">

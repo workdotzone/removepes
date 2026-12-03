@@ -178,6 +178,15 @@ export function webPageJsonLd(opts: { path: string; name: string; description: s
   };
 }
 
+/** Keeps meta descriptions within ~160 chars, cutting at a sentence or word boundary. */
+export function clampDescription(text: string, max = 160) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const sentence = cut.lastIndexOf('. ');
+  if (sentence > max * 0.6) return cut.slice(0, sentence + 1);
+  return cut.slice(0, cut.lastIndexOf(' ', max - 1)).replace(/[,;:–-]$/, '') + '…';
+}
+
 /** Builds a consistent per-page Metadata block. */
 export function pageMetadata(opts: {
   title: string;
@@ -186,6 +195,7 @@ export function pageMetadata(opts: {
   image?: { url: string; width: number; height: number; alt: string };
   keywords?: string[];
 }) {
+  const description = clampDescription(opts.description);
   const image = opts.image ?? {
     url: '/images/hero/banner.png',
     width: 1200,
@@ -194,12 +204,12 @@ export function pageMetadata(opts: {
   };
   return {
     title: { absolute: opts.title },
-    description: opts.description,
+    description,
     keywords: opts.keywords,
     alternates: { canonical: opts.path },
     openGraph: {
       title: opts.title,
-      description: opts.description,
+      description,
       url: opts.path,
       siteName: BUSINESS.name,
       type: 'website' as const,
@@ -209,7 +219,7 @@ export function pageMetadata(opts: {
     twitter: {
       card: 'summary_large_image' as const,
       title: opts.title,
-      description: opts.description,
+      description,
       images: [image.url],
     },
   };

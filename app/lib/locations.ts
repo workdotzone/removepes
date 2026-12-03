@@ -259,7 +259,18 @@ export function locationsByRegion(key: RegionKey) {
 export function nearbyLocations(slug: string, limit = 8) {
   const loc = locationMap[slug];
   if (!loc) return [];
-  return locations.filter((l) => l.region === loc.region && l.slug !== slug).slice(0, limit);
+  // Take the areas listed on either side of this one (wrapping round), so every
+  // area in a region gets linked from its neighbours, not just the first few.
+  const region = locationsByRegion(loc.region);
+  const i = region.findIndex((l) => l.slug === slug);
+  const out: Location[] = [];
+  for (let step = 1; out.length < Math.min(limit, region.length - 1); step++) {
+    const after = region[(i + step) % region.length];
+    const before = region[(i - step + region.length * step) % region.length];
+    if (after.slug !== slug && !out.includes(after)) out.push(after);
+    if (out.length < limit && before.slug !== slug && !out.includes(before)) out.push(before);
+  }
+  return out;
 }
 
 /** "Andheri, Mumbai" / "Vashi, Navi Mumbai" / "Navi Mumbai" */

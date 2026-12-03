@@ -5,7 +5,7 @@ import type { Article } from '../content/types';
  * Long-form, page-specific content block rendered above the FAQ section.
  * Supports inline links written as [text](/path) inside paragraphs.
  */
-function renderInline(text: string) {
+export function renderInline(text: string) {
   const parts: React.ReactNode[] = [];
   const re = /\[([^\]]+)\]\((\/[^)]*)\)/g;
   let last = 0;

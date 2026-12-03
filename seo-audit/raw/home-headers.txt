@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Date: Thu, 03 Dec 2026 06:41:02 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Cache-Control: no-cache, must-revalidate, max-age=0
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Referrer-Policy: strict-origin-when-cross-origin
+X-Content-Type-Options: nosniff
+x-deployment-id: psr2.8a51f479-315d-4e60-ae4e-3ab5df1fab8c.1796884862.c2G4fXiUhOErzpX9DkP3TAkNHz2lLz7j-lZQXz_pLhU
+Server: cloudflare
+CF-RAY: a64095571da9f507-DEL
+
