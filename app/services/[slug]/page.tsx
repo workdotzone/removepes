@@ -1,5 +1,7 @@
 import HeroSection from '../../components/HeroSection';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import SeoArticle from '../../components/SeoArticle';
+import { serviceArticles } from '../../content/services';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -221,6 +223,8 @@ export default async function ServicePage({
           </div>
         </div>
       </section>
+
+      {serviceArticles[slug] && <SeoArticle article={serviceArticles[slug]} />}
 
       {/* FAQ */}
       <section className="py-16 bg-gray-50 dark:bg-slate-800">

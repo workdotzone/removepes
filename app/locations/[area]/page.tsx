@@ -3,6 +3,8 @@ import ServiceCard from '../../components/ServiceCard';
 import ReviewsSection from '../../components/ReviewsSection';
 import FaqSection from '../../components/FaqSection';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import SeoArticle from '../../components/SeoArticle';
+import { locationArticles } from '../../content/locations';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -254,6 +256,8 @@ export default async function LocationPage({
           </div>
         </div>
       </section>
+
+      {locationArticles[area] && <SeoArticle article={locationArticles[area]} />}
 
       <FaqSection
         title={`Pest Control in ${location.name} — FAQs`}

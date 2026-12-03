@@ -2,6 +2,8 @@ import HeroSection from './components/HeroSection';
 import ServiceCard from './components/ServiceCard';
 import ReviewsSection from './components/ReviewsSection';
 import FaqSection from './components/FaqSection';
+import SeoArticle from './components/SeoArticle';
+import { homeArticle } from './content/home';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { faqJsonLd, ldJson, pageMetadata, webPageJsonLd } from './lib/site';
@@ -165,6 +167,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SeoArticle article={homeArticle} />
 
       <FaqSection
         title="Frequently Asked Questions — Pest Control in Mumbai"
