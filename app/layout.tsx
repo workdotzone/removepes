@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import FloatingButtons from "./components/FloatingButtons";
+import { BUSINESS, SITE_URL, businessJsonLd, ldJson } from "./lib/site";
+import { serviceList } from "./lib/services";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,103 +17,66 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#172554",
+  width: "device-width",
+  initialScale: 1,
+};
+
+// NOTE: no `alternates.canonical` here on purpose — a canonical in the root
+// layout is inherited by every page that doesn't override it, which pointed
+// /about, /services, /gallery and /contact at the homepage.
 export const metadata: Metadata = {
-  title: "Best Pest Control Services in Mumbai | RemovePest — 24/7 Emergency",
-  description: "Top-rated pest control in Mumbai. Cockroach, termite, rodent & bedbug control. 15+ years, 5000+ customers, certified experts, eco-friendly. Free inspection. Call +91-94203 00006.",
-  keywords: "pest control services Mumbai, cockroach control, termite control, rodent control, bedbug treatment, mosquito control, professional pest control Mumbai",
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Pest Control Services in Mumbai | RemovePest – 24/7",
+    template: "%s | RemovePest",
+  },
+  description:
+    "Pest control in Mumbai, Thane & Navi Mumbai: cockroach, termite, bed bug, rodent & mosquito control. Free inspection, 24/7. Call +91-94203 00006.",
+  applicationName: BUSINESS.name,
+  authors: [{ name: BUSINESS.name, url: SITE_URL }],
+  creator: BUSINESS.name,
+  publisher: BUSINESS.name,
+  category: "Pest Control",
+  formatDetection: { telephone: true, email: true, address: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Best Pest Control Services in Mumbai | RemovePest",
-    description: "Professional pest control in Mumbai. 15+ years experience. Free inspection. Call +91-94203 00006.",
-    url: "https://removepest.in",
-    siteName: "RemovePest",
+    siteName: BUSINESS.name,
     type: "website",
     locale: "en_IN",
-    images: [{ url: "https://removepest.in/images/hero/banner.png", width: 1200, height: 630, alt: "RemovePest — Professional Pest Control Services in Mumbai" }],
+    images: [{ url: "/images/hero/banner.png", width: 1200, height: 630, alt: "RemovePest — professional pest control services in Mumbai" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Pest Control Services in Mumbai | RemovePest",
-    description: "Professional pest control in Mumbai. Free inspection. Call +91-94203 00006.",
-    images: ["https://removepest.in/images/hero/banner.png"],
+    images: ["/images/hero/banner.png"],
   },
-  alternates: {
-    canonical: "https://removepest.in",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/images/logo.png",
+  },
+  other: {
+    "geo.region": "IN-MH",
+    "geo.placename": "Mumbai",
+    "geo.position": `${BUSINESS.geo.latitude};${BUSINESS.geo.longitude}`,
+    ICBM: `${BUSINESS.geo.latitude}, ${BUSINESS.geo.longitude}`,
   },
   verification: {
     google: "YTRGfuhoQONpT-huBkGhrjXjoVX38-WG0953Vj4IZpY",
   },
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': 'https://removepest.in/#business',
-  name: 'RemovePest',
-  description:
-    'Professional pest control services in Mumbai. Cockroach, termite, rodent, bedbug, mosquito control and more. 15+ years experience, eco-friendly solutions.',
-  url: 'https://removepest.in',
-  telephone: '+91-94203-00006',
-  email: 'info@removepest.in',
-  image: 'https://removepest.in/images/hero/banner.png',
-  logo: 'https://removepest.in/images/hero/banner.png',
-  priceRange: '₹₹',
-  currenciesAccepted: 'INR',
-  paymentAccepted: 'Cash, Credit Card, UPI, Online Transfer',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Mumbai',
-    addressLocality: 'Mumbai',
-    addressRegion: 'Maharashtra',
-    postalCode: '400001',
-    addressCountry: 'IN',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 19.076,
-    longitude: 72.8777,
-  },
-  areaServed: [
-    { '@type': 'City', name: 'Mumbai' },
-    { '@type': 'City', name: 'Navi Mumbai' },
-    { '@type': 'City', name: 'Thane' },
-  ],
-  serviceType: [
-    'Cockroach Control',
-    'Termite Control',
-    'Rodent Control',
-    'Bed Bug Control',
-    'Mosquito Control',
-    'Fly Control',
-    'Ants Control',
-    'Spider Control',
-    'Wood Borer Control',
-    'Honey Bee Control',
-    'Bird Nesting Control',
-    'Sanitization',
-    'General Pest Control',
-  ],
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday',
-      ],
-      opens: '00:00',
-      closes: '23:59',
-    },
-  ],
-  hasMap: 'https://maps.google.com/?q=Mumbai,Maharashtra,India',
-  sameAs: [
-    'https://removepest.in',
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    reviewCount: '5000',
-    bestRating: '5',
-  },
-};
+const jsonLd = businessJsonLd(serviceList);
 
 export default function RootLayout({
   children,
@@ -120,13 +85,13 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={ldJson(jsonLd)}
         />
       </head>
       <body className="min-h-full flex flex-col bg-white dark:bg-slate-900">

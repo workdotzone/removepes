@@ -1,11 +1,14 @@
 import HeroSection from '../components/HeroSection';
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
 
-export const metadata: Metadata = {
-  title: "About RemovePest | Professional Pest Control in Mumbai Since 2010",
-  description: "Learn about RemovePest - 15+ years of professional pest control services in Mumbai. Certified experts, 5000+ happy customers, 99.8% success rate.",
-  keywords: "about pest control, RemovePest Mumbai, pest control company, professional pest management",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About RemovePest – Pest Control Company in Mumbai Since 2010",
+  description: "RemovePest is a Mumbai pest control company based in Bandra West, serving homes and businesses since 2010. Trained technicians, approved chemicals, 5000+ customers.",
+  path: '/about',
+  keywords: ["about RemovePest","pest control company Mumbai","pest control Bandra West"],
+});
+
 
 export default function About() {
   return (

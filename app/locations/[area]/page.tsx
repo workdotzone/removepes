@@ -2,94 +2,40 @@ import HeroSection from '../../components/HeroSection';
 import ServiceCard from '../../components/ServiceCard';
 import ReviewsSection from '../../components/ReviewsSection';
 import FaqSection from '../../components/FaqSection';
+import Breadcrumbs from '../../components/Breadcrumbs';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { serviceCards } from '../../lib/serviceCards';
+import {
+  locations,
+  locationMap,
+  nearbyLocations,
+  placeLabel,
+  cityOf,
+  regions,
+} from '../../lib/locations';
+import {
+  BUSINESS,
+  BUSINESS_ID,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  ldJson,
+  pageMetadata,
+  webPageJsonLd,
+} from '../../lib/site';
 
-const mumbaiLocations: Record<string, { name: string; description: string }> = {
-  'airoli': { name: 'Airoli', description: 'Serving Airoli, Ghansoli, Rabale, and Mahape in Navi Mumbai.' },
-  'akola': { name: 'Akola', description: 'Providing pest control services in Akola and surrounding Maharashtra regions.' },
-  'ambernath': { name: 'Ambernath', description: 'Serving Ambernath East, Ambernath West, and nearby Badlapur areas.' },
-  'ambivali': { name: 'Ambivali', description: 'Covering Ambivali and surrounding areas on the Central railway line.' },
-  'andheri-midc': { name: 'Andheri MIDC', description: 'Specialized industrial pest control for Andheri MIDC, Chakala, and SEEPZ industrial zones.' },
-  'andheri-seepz': { name: 'Andheri SEEPZ', description: 'Covering SEEPZ Special Economic Zone and Andheri East IT and industrial corridors.' },
-  'andheri': { name: 'Andheri', description: 'Serving East and West Andheri, including MIDC, Chakala, Lokhandwala, and Versova.' },
-  'asalpha': { name: 'Asalpha', description: 'Covering Asalpha, Ghatkopar West border, and Kurla West nearby areas.' },
-  'asangaon': { name: 'Asangaon', description: 'Serving Asangaon and surrounding areas on the Central railway line near Thane.' },
-  'bandra': { name: 'Bandra', description: 'Covering Bandra East, Bandra West, BKC, Khar, and Santacruz areas.' },
-  'bhandup': { name: 'Bhandup', description: 'Serving Bhandup East, Bhandup West, and Nahur areas on the Central line.' },
-  'bhayandar': { name: 'Bhayandar', description: 'Covering Bhayandar East, Bhayandar West, Naigaon, and Mira Road borders.' },
-  'bhayander': { name: 'Bhayander', description: 'Serving Bhayander East, Bhayander West, and Mira-Bhayandar Municipal limits.' },
-  'bhiwandi': { name: 'Bhiwandi', description: 'Covering Bhiwandi city, industrial hubs, warehouses, and nearby Thane areas.' },
-  'boisar': { name: 'Boisar', description: 'Serving Boisar, Tarapur MIDC, and surrounding North Maharashtra coastal areas.' },
-  'borivali': { name: 'Borivali', description: 'Serving Borivali East, Borivali West, Dahisar, Kandivali borders and Eksar areas.' },
-  'byculla': { name: 'Byculla', description: 'Covering Byculla, Mazgaon, Dockyard Road, and Chinchpokli in Central Mumbai.' },
-  'charni-road': { name: 'Charni Road', description: 'Serving Charni Road, Girgaon, Marine Lines, and Grant Road nearby areas.' },
-  'chembur': { name: 'Chembur', description: 'Covering Chembur, Govandi, Mankhurd, Ghatkopar border, and Sion areas.' },
-  'churchgate': { name: 'Churchgate', description: 'Serving Churchgate, Nariman Point, Backbay, and South Mumbai business district.' },
-  'cst': { name: 'CST', description: 'Covering CST, Fort, Ballard Estate, and the heritage South Mumbai area.' },
-  'dadar': { name: 'Dadar', description: 'Covering Dadar, Shivaji Park, Parel, Lower Parel, and Worli areas.' },
-  'dahisar': { name: 'Dahisar', description: 'Our base location! Serving Dahisar East, Dahisar West, Mira Road and surrounding areas.' },
-  'diva': { name: 'Diva', description: 'Serving Diva, Mumbra, Kalwa, and areas along the Central railway line near Thane.' },
-  'dombivali': { name: 'Dombivali', description: 'Covering Dombivali East, Dombivali West, and Kalyan-Dombivali Municipal Corporation areas.' },
-  'ghansoli': { name: 'Ghansoli', description: 'Serving Ghansoli, Rabale, Airoli, and nearby Navi Mumbai industrial areas.' },
-  'ghatkopar': { name: 'Ghatkopar', description: 'Serving Ghatkopar East, Ghatkopar West, Asalpha, and Rajawadi areas.' },
-  'goregaon': { name: 'Goregaon', description: 'Serving Goregaon East, Goregaon West, NESCO, Film City, and Aarey Colony areas.' },
-  'govandi': { name: 'Govandi', description: 'Covering Govandi, Shivaji Nagar, Cheeta Camp, and Mankhurd nearby areas.' },
-  'grant-road': { name: 'Grant Road', description: 'Serving Grant Road, Tardeo, Nana Chowk, and Byculla adjacent areas.' },
-  'jogeshwari': { name: 'Jogeshwari', description: 'Covering Jogeshwari East, Jogeshwari West, Andheri border, and Western Express Highway areas.' },
-  'kalva': { name: 'Kalva', description: 'Serving Kalva, Mumbra, Diva, and Thane Creek industrial belt areas.' },
-  'kamothe': { name: 'Kamothe', description: 'Covering Kamothe, Khandeshwar, and Panvel belt in Navi Mumbai.' },
-  'kandivali': { name: 'Kandivali', description: 'Covering Kandivali East, Kandivali West, Thakur Village, and Poisar areas.' },
-  'kanjurmarg': { name: 'Kanjurmarg', description: 'Serving Kanjurmarg East, Kanjurmarg West, and Bhandup-Vikhroli borders.' },
-  'khar-road': { name: 'Khar Road', description: 'Covering Khar West, Khar Danda, Santacruz, and Bandra nearby areas.' },
-  'kharghar': { name: 'Kharghar', description: 'Serving Kharghar, Kalamboli, Kamothe, and CBD Belapur in Navi Mumbai.' },
-  'kurla': { name: 'Kurla', description: 'Serving Kurla East, Kurla West, BKC periphery, Nehru Nagar, and LBS Marg areas.' },
-  'lokhandwala': { name: 'Lokhandwala', description: 'Covering Lokhandwala Complex, Andheri West, Four Bungalows, and DN Nagar.' },
-  'lower-parel': { name: 'Lower Parel', description: 'Serving Lower Parel, Worli, Phoenix Mills, Kamala Mills, and Prabhadevi areas.' },
-  'mahalaxmi': { name: 'Mahalaxmi', description: 'Covering Mahalaxmi, Haji Ali, Worli, and Central Mumbai western coastal areas.' },
-  'mahim': { name: 'Mahim', description: 'Serving Mahim, Matunga, Dharavi, Sion, and Bandra nearby areas.' },
-  'malad': { name: 'Malad', description: 'Serving Malad East, Malad West, Mindspace, Marve, and Orlem areas.' },
-  'mankhurd': { name: 'Mankhurd', description: 'Covering Mankhurd, Govandi, Chembur, and Trombay nearby areas.' },
-  'marine-line': { name: 'Marine Lines', description: 'Serving Marine Lines, Churchgate, Charni Road, and South Mumbai areas.' },
-  'matunga': { name: 'Matunga', description: 'Covering Matunga East, Matunga West, Sion, King Circle, and Dharavi areas.' },
-  'mira-road': { name: 'Mira Road', description: 'Serving Mira Road East, Bhayandar, Kashimira, and surrounding MMR areas.' },
-  'mulund': { name: 'Mulund', description: 'Covering Mulund East, Mulund West, LBS Marg, and Thane border areas.' },
-  'mumbai-central': { name: 'Mumbai Central', description: 'Serving Mumbai Central, Nagpada, Byculla, and Central Mumbai areas.' },
-  'mumbai-cst': { name: 'Mumbai CST', description: 'Covering CST, Fort, Churchgate, and the South Mumbai heritage district.' },
-  'nahur': { name: 'Nahur', description: 'Serving Nahur, Bhandup, Mulund, and Kanjurmarg nearby areas.' },
-  'naigaon': { name: 'Naigaon', description: 'Covering Naigaon East, Naigaon West, Vasai, and Virar nearby areas.' },
-  'nalasopara': { name: 'Nalasopara', description: 'Serving Nalasopara East, Nalasopara West, and Virar-Vasai belt.' },
-  'navi-mumbai': { name: 'Navi Mumbai', description: 'Covering Vashi, Nerul, Belapur, Kharghar, Panvel, Airoli, and Ghansoli areas.' },
-  'neral': { name: 'Neral', description: 'Serving Neral, Karjat, and the hill-station gateway areas near Mumbai.' },
-  'nerul': { name: 'Nerul', description: 'Covering Nerul, Seawoods, Belapur, and CBD areas in Navi Mumbai.' },
-  'parel': { name: 'Parel', description: 'Serving Parel, Lower Parel, Currey Road, and Elphinstone Road areas.' },
-  'powai': { name: 'Powai', description: 'Covering Powai, Hiranandani, IIT Bombay, Chandivali, and Vikhroli areas.' },
-  'prabhadevi': { name: 'Prabhadevi', description: 'Serving Prabhadevi, Worli, Dadar, and Siddhivinayak Temple area.' },
-  'rabale': { name: 'Rabale', description: 'Covering Rabale MIDC, Ghansoli, Airoli, and Thane Creek industrial belt.' },
-  'ram-mandir': { name: 'Ram Mandir', description: 'Serving Ram Mandir, Goregaon West, and Western line suburban areas.' },
-  'sakinaka': { name: 'Sakinaka', description: 'Covering Sakinaka, Andheri East, Chandivali, and MIDC nearby areas.' },
-  'santacruz': { name: 'Santacruz', description: 'Serving Santacruz East, Santacruz West, Vakola, Kalina, and Airport areas.' },
-  'sion': { name: 'Sion', description: 'Covering Sion, Dharavi, Matunga, King Circle, and Chembur areas.' },
-  'thane': { name: 'Thane', description: 'Serving Thane City, Wagle Estate, Kopri, Manpada, Majiwada, and Ghodbunder Road.' },
-  'titwala': { name: 'Titwala', description: 'Covering Titwala and the Kalyan-Badlapur belt on the Central railway line.' },
-  'trombe': { name: 'Trombay', description: 'Serving Trombay, Mankhurd, Govandi, and Chembur nearby industrial areas.' },
-  'turbhe': { name: 'Turbhe', description: 'Covering Turbhe MIDC, Sanpada, Juinagar, and Nerul in Navi Mumbai.' },
-  'ulwe': { name: 'Ulwe', description: 'Serving Ulwe, Dronagiri, Panvel, and the new NAINA township areas.' },
-  'wadala': { name: 'Wadala', description: 'Serving Wadala, Antop Hill, GTB Nagar, and Sewri areas.' },
-  'vasai': { name: 'Vasai', description: 'Covering Vasai East, Vasai West, Nalasopara, and Virar nearby areas.' },
-  'vashi': { name: 'Vashi', description: 'Serving Vashi, Turbhe, Juinagar, and Sanpada in Navi Mumbai.' },
-  'vasind': { name: 'Vasind', description: 'Covering Vasind and the Shahapur-Asangaon industrial and residential belt.' },
-  'versova': { name: 'Versova', description: 'Serving Versova, Andheri West, Four Bungalows, and the coastal fishing village area.' },
-  'vidya-vihar': { name: 'Vidya Vihar', description: 'Covering Vidya Vihar East, Vidya Vihar West, Ghatkopar, and Kurla nearby areas.' },
-  'vikhroli': { name: 'Vikhroli', description: 'Serving Vikhroli East, Vikhroli West, Kanjurmarg, and Powai nearby areas.' },
-  'vile-parle': { name: 'Vile Parle', description: 'Serving Vile Parle East, Vile Parle West, Airport zone, and Navpada areas.' },
-  'virar': { name: 'Virar', description: 'Covering Virar East, Virar West, Vasai, and the Virar-Nalasopara belt.' },
-  'colaba': { name: 'Colaba', description: 'Serving Colaba, Cuffe Parade, Navy Nagar, and Backbay Reclamation areas.' },
-  'fort': { name: 'Fort', description: 'Covering Fort, Churchgate, Nariman Point, Marine Lines, and South Mumbai areas.' },
-  'worli': { name: 'Worli', description: 'Serving Worli, Lower Parel, Prabhadevi, Curry Road, and Elphinstone areas.' },
-};
+// Only the areas we list are valid; anything else is a real 404 (no soft-404s).
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return Object.keys(mumbaiLocations).map((area) => ({ area }));
+  return locations.map((l) => ({ area: l.slug }));
+}
+
+function titleFor(label: string) {
+  const long = `Pest Control in ${label} – Free Inspection | RemovePest`;
+  return long.length <= 62 ? long : `Pest Control in ${label} | RemovePest`;
 }
 
 export async function generateMetadata({
@@ -98,49 +44,30 @@ export async function generateMetadata({
   params: Promise<{ area: string }>;
 }): Promise<Metadata> {
   const { area } = await params;
-  const location = mumbaiLocations[area];
+  const location = locationMap[area];
   if (!location) return {};
-  return {
-    title: `Pest Control Services in ${location.name} Mumbai | RemovePest \u2014 Call Now`,
-    description: `Professional pest control in ${location.name}, Mumbai. Cockroach, termite, rodent, bedbug & mosquito control. Same-day service, 15+ years experience, certified experts. Free inspection. Call +91-94203 00006.`,
-    keywords: `pest control ${location.name}, pest control in ${location.name} Mumbai, ${location.name} pest management, cockroach control ${location.name}, termite control ${location.name}, rodent control ${location.name}, pest control services ${location.name}`,
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
-    openGraph: {
-      title: `Pest Control in ${location.name}, Mumbai | RemovePest`,
-      description: `Professional pest control services in ${location.name}. ${location.description} Free inspection. Call +91-94203 00006.`,
-      url: `https://removepest.in/locations/${area}`,
-      siteName: 'RemovePest',
-      type: 'website',
-      locale: 'en_IN',
-      images: [{ url: 'https://removepest.in/images/hero/banner.png', width: 1200, height: 630, alt: `Pest Control Services in ${location.name}, Mumbai` }],
+  const label = placeLabel(location);
+  return pageMetadata({
+    title: titleFor(label),
+    description: `Pest control in ${label}: cockroach, termite, bed bug, rodent & mosquito treatment. Same-day visit, free inspection. Call ${BUSINESS.phoneDisplay}.`,
+    path: `/locations/${area}`,
+    keywords: [
+      `pest control ${location.name}`,
+      `pest control in ${location.name}`,
+      `pest control services ${location.name}`,
+      `cockroach control ${location.name}`,
+      `termite control ${location.name}`,
+      `bed bug treatment ${location.name}`,
+      `pest control near me ${location.name}`,
+    ],
+    image: {
+      url: '/images/hero/banner.png',
+      width: 1200,
+      height: 630,
+      alt: `Pest control services in ${label} by RemovePest`,
     },
-    twitter: {
-      card: 'summary_large_image',
-      title: `Pest Control in ${location.name}, Mumbai | RemovePest`,
-      description: `Professional pest control in ${location.name}. Free inspection available. Call +91-94203 00006.`,
-      images: ['https://removepest.in/images/hero/banner.png'],
-    },
-    alternates: { canonical: `https://removepest.in/locations/${area}` },
-  };
+  });
 }
-
-const services = [
-  { title: 'Cockroach Control', href: '/services/cockroach-control', description: 'Eliminate cockroaches completely with safe gel bait and spray treatment.', features: ['German & American Cockroaches', '100% Safe for Family', 'Guaranteed Results', '3-Month Warranty'], image: '/images/services/cockroach-control.png' },
-  { title: 'Termite Control', href: '/services/termite-control', description: 'Complete termite elimination with soil treatment, baiting, and wood treatment.', features: ['Soil Treatment', 'Wood Treatment', 'Baiting System', '1 Year Warranty'], image: '/images/services/fly-termite.png' },
-  { title: 'Rodent Control', href: '/services/rodent-control', description: 'Get rid of rats and mice permanently with trapping and exclusion.', features: ['Trapping & Removal', 'Exclusion & Sealing', 'Monitoring Systems', 'Prevention Tips'], image: '/images/services/rodent-control.png' },
-  { title: 'Bed Bugs Treatment', href: '/services/bed-bugs-control', description: 'Complete bedbug elimination with heat and chemical treatment.', features: ['Heat Treatment', 'Chemical Treatment', '2 Follow-up Visits', '45-Day Warranty'], image: '/images/services/bed-bugs.png' },
-  { title: 'Mosquito Control', href: '/services/mosquito-control', description: 'Protect from dengue and malaria with fogging and larviciding.', features: ['ULV Fogging', 'Larvae Control', 'Society Programs', 'Disease Prevention'], image: '/images/services/mosquito-control.png' },
-  { title: 'Fly Control', href: '/services/fly-control', description: 'Fly elimination with ILTs, baiting, and larval control. FSSAI compliant.', features: ['Insect Light Traps', 'Fly Bait Stations', 'Larval Control', 'FSSAI Compliant'], image: '/images/services/fly-control.png' },
-  { title: 'Ants Control', href: '/services/ants-control', description: 'Eliminate ant colonies completely with gel baiting and barrier spray.', features: ['Colony Elimination', 'Gel Bait Treatment', 'Prevention Barriers', 'Long-Lasting Results'], image: '/images/services/ants-control.png' },
-  { title: 'Spider Control', href: '/services/spider-control', description: 'Safe removal of spiders with web removal and residual spray.', features: ['Web Removal', 'Residual Spray', 'Preventive Barrier', 'Family-Friendly'], image: '/images/services/spider-control.png' },
-  { title: 'Wood Borer Control', href: '/services/wood-borer-control', description: 'Protect wooden furniture and structures from wood-boring insects.', features: ['Pre-Treatment', 'Post-Treatment', 'Wood Injection', '6-Month Warranty'], image: '/images/services/wood-borer-control.png' },
-  { title: 'Honey Bee Control', href: '/services/honey-bee-control', description: 'Humane bee relocation and hive removal by trained professionals.', features: ['Live Bee Relocation', 'Hive Removal', 'Eco-Friendly', 'Emergency Service'], image: '/images/services/honey-bee-control.png' },
-  { title: 'Bird Nesting Control', href: '/services/bird-nesting-control', description: 'Humane bird deterrents including netting, spikes, and exclusion.', features: ['Bird Netting', 'Anti-Roosting Spikes', 'Humane Methods', 'High-Rise Capable'], image: '/images/services/bird-control.png' },
-  { title: 'Weed Control', href: '/services/weed-control', description: 'Remove weeds with selective herbicides, manual removal, and prevention.', features: ['Herbicide Application', 'Manual Removal', 'Pre-Emergent Treatment', 'Eco-Responsible'], image: '/images/services/weed-control.png' },
-  { title: 'Sanitization Services', href: '/services/sanitization', description: 'Complete disinfection with ULV fogging and hospital-grade chemicals.', features: ['Hospital-Grade Chemicals', 'ULV Fogging', 'NABL Certified', 'Certificate Provided'], image: '/images/services/sanitaisation.png' },
-  { title: 'General Pest Control', href: '/services/general-pest-control', description: 'Comprehensive multi-pest treatment for cockroaches, ants, spiders, and crawling insects.', features: ['Multi-Pest Treatment', 'Customized AMC Plans', 'Indoor & Outdoor', 'Expert Assessment'], image: '/images/services/genral-pest-control.png' },
-  { title: 'Rats Control', href: '/services/rats-control', description: 'Professional rat removal with heavy-duty traps, baiting, and exclusion.', features: ['Heavy-Duty Traps', 'Rodenticide Baiting', 'Burrow Treatment', 'Monitoring Stations'], image: '/images/services/rats-control.png' },
-];
 
 export default async function LocationPage({
   params,
@@ -148,49 +75,83 @@ export default async function LocationPage({
   params: Promise<{ area: string }>;
 }) {
   const { area } = await params;
-  const location = mumbaiLocations[area];
+  const location = locationMap[area];
+  if (!location) notFound();
 
-  if (!location) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <h1 className="text-2xl text-gray-600">Location not found</h1>
-      </div>
-    );
-  }
+  const region = regions[location.region];
+  const label = placeLabel(location);
+  const city = cityOf(location);
+  const nearby = nearbyLocations(area);
+  const path = `/locations/${area}`;
 
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "PestControlService"],
-    "name": `RemovePest \u2014 Pest Control in ${location.name}`,
-    "image": "https://removepest.in/images/hero/banner.png",
-    "description": `Professional pest control services in ${location.name}, Mumbai. ${location.description}`,
-    "url": `https://removepest.in/locations/${area}`,
-    "telephone": "+91-94203 00006",
-    "areaServed": location.name,
-    "address": { "@type": "PostalAddress", "addressLocality": "Bandra West", "addressRegion": "Mumbai", "postalCode": "400050", "addressCountry": "IN" },
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "500", "bestRating": "5" }
+  const faqs = [
+    { q: `Do you provide pest control in ${location.name}?`, a: `Yes. RemovePest provides pest control across ${label}. ${location.description} Same-day and next-day appointments are available — call ${BUSINESS.phoneDisplay}.` },
+    { q: `Which pests are most common in ${location.name}?`, a: `In ${location.name} and the wider ${region.label} area we most often treat ${region.commonPests.map((p) => p.pest.toLowerCase()).join(', ')}. ${region.context}` },
+    { q: `How much does pest control cost in ${location.name}?`, a: 'General pest control starts from ₹500 for a small flat. The final price depends on property size, pest type and treatment method. We give a free inspection and a written quote with no hidden charges.' },
+    { q: 'How long does a pest control treatment take?', a: 'Most standard treatments take 1–3 hours depending on property size and pest type. Termite and bed bug treatments usually need a follow-up visit for complete elimination.' },
+    { q: `Are your chemicals safe for children and pets?`, a: 'Yes. We use government-approved (CIB&RC registered) chemicals and odourless gel baits. Most homes can be re-occupied 2–4 hours after spray treatment.' },
+    { q: `Do you offer a warranty on treatments in ${location.name}?`, a: 'Yes. Depending on the service, the warranty runs from 3 months to 1 year. If pests return within the warranty period, re-treatment is free.' },
+    { q: `Do I need to leave my home during treatment?`, a: 'For spray treatments we recommend staying out for 2–4 hours. Gel baiting needs no evacuation. Termite and bed bug treatments may need 4–8 hours. Our team shares a full pre- and post-treatment checklist.' },
+    { q: `Can pest control be done in a rented flat or housing society in ${location.name}?`, a: `Yes. We regularly service rented flats and housing societies in ${location.name}, and offer Annual Maintenance Contracts (AMC) for societies and building management.` },
+    { q: `Do you provide pest control for restaurants and offices in ${location.name}?`, a: `Yes. We handle commercial pest control for restaurants, hotels, offices, hospitals and warehouses in ${location.name}, with FSSAI-compliant service reports for audits.` },
+    { q: `How do I book pest control in ${location.name}?`, a: `Call or WhatsApp ${BUSINESS.phoneDisplay}, or fill in the contact form. We are available 24/7 and offer same-day visits in ${location.name}.` },
+  ];
+
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Service Areas', path: '/locations' },
+    { name: `Pest Control in ${location.name}`, path },
+  ];
+
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${absoluteUrl(path)}#service`,
+    name: `Pest Control in ${label}`,
+    serviceType: 'Pest control',
+    description: `Residential and commercial pest control in ${label}. ${location.description}`,
+    url: absoluteUrl(path),
+    provider: { '@id': BUSINESS_ID },
+    areaServed: {
+      '@type': 'Place',
+      name: location.name,
+      containedInPlace: { '@type': 'City', name: city },
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `Pest control services in ${location.name}`,
+      itemListElement: serviceCards.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: `${s.title} in ${location.name}`, url: absoluteUrl(s.href) },
+      })),
+    },
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://removepest.in" },
-      { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://removepest.in/#locations" },
-      { "@type": "ListItem", "position": 3, "name": `Pest Control in ${location.name}`, "item": `https://removepest.in/locations/${area}` }
-    ]
-  };
+  const summary = `Need pest control in ${label}? RemovePest treats cockroaches, termites, bed bugs, rodents, mosquitoes and other pests in homes, societies and businesses across ${location.name}. Visits are available the same day, inspection is free, and treatments start from ₹500. Call ${BUSINESS.phoneDisplay} (24/7).`;
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(webPageJsonLd({ path, name: `Pest Control in ${label}`, description: summary }))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(serviceSchema)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqJsonLd(faqs))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbJsonLd(crumbs))} />
+
+      <Breadcrumbs items={crumbs} />
+
       <HeroSection
-        title={`Pest Control Services in ${location.name}, Mumbai`}
-        subtitle={`Professional pest management in ${location.name}. ${location.description} Same-day service available. Call +91-94203 00006 for a free inspection!`}
+        title={`Pest Control Services in ${label}`}
+        subtitle={`Professional pest management in ${location.name}. ${location.description} Same-day service available. Call ${BUSINESS.phoneDisplay} for a free inspection.`}
         showContactForm={true}
         heroImage="/images/hero/banner.png"
+        heroImageAlt={`Pest control technician treating a home in ${location.name}`}
       />
+
+      {/* Quick answer — written for featured snippets, voice assistants and AI answers */}
+      <section className="py-10 bg-white dark:bg-slate-900">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="speakable-summary text-lg text-gray-700 dark:text-gray-200 leading-relaxed">{summary}</p>
+        </div>
+      </section>
 
       {/* Why Choose Us */}
       <section className="py-16 bg-gray-50 dark:bg-slate-800">
@@ -200,43 +161,68 @@ export default async function LocationPage({
               Why Choose RemovePest in {location.name}?
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-300">
-              Trusted by hundreds of families and businesses in {location.name} for pest-free living.
+              Trusted by families, housing societies and businesses in {location.name}.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center p-6">
-              <div className="text-5xl mb-4">✓</div>
+              <div className="text-5xl mb-4" aria-hidden="true">✓</div>
               <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-2">15+ Years Experience</h3>
-              <p className="text-gray-600 dark:text-gray-300">Certified and trained professionals serving {location.name} with 15+ years of expertise in pest control.</p>
+              <p className="text-gray-600 dark:text-gray-300">Trained technicians serving {location.name} and the {region.label} area since 2010.</p>
             </div>
             <div className="text-center p-6">
-              <div className="text-5xl mb-4">🛡️</div>
-              <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-2">100% Safe & Eco-Friendly</h3>
-              <p className="text-gray-600 dark:text-gray-300">Eco-friendly and government-approved methods safe for families and pets in {location.name}.</p>
+              <div className="text-5xl mb-4" aria-hidden="true">🛡️</div>
+              <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-2">Safe for Family &amp; Pets</h3>
+              <p className="text-gray-600 dark:text-gray-300">Government-approved chemicals and odourless gel baits, safe for homes with children and pets in {location.name}.</p>
             </div>
             <div className="text-center p-6">
-              <div className="text-5xl mb-4">⚡</div>
+              <div className="text-5xl mb-4" aria-hidden="true">⚡</div>
               <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-2">Same-Day Service</h3>
-              <p className="text-gray-600 dark:text-gray-300">Emergency and same-day pest control available across {location.name} — 24 hours, 7 days a week.</p>
+              <p className="text-gray-600 dark:text-gray-300">Emergency and same-day pest control across {location.name} — 24 hours, 7 days a week.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Services */}
+      {/* Local pest context — unique per region */}
       <section className="py-16 bg-white dark:bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-blue-950 dark:text-white mb-4">
+            Common Pest Problems in {location.name}
+          </h2>
+          <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-4xl">{region.context}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {region.commonPests.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/services/${p.slug}`}
+                className="block p-5 rounded-xl border border-gray-200 dark:border-slate-700 hover:border-blue-500 transition"
+              >
+                <h3 className="font-bold text-blue-950 dark:text-white mb-1">{p.pest} in {location.name}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300">Common due to {p.why}.</p>
+                <span className="mt-2 inline-block text-sm font-semibold text-blue-600 dark:text-blue-400">
+                  {p.pest} treatment →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="py-16 bg-gray-50 dark:bg-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-blue-950 dark:text-white mb-4">
               Pest Control Services in {location.name}
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-300">
-              Complete pest management solutions for every type of pest problem in {location.name}.
+              Complete pest management for every type of pest problem in {location.name}.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {services.map((service, idx) => (
-              <ServiceCard key={idx} {...service} />
+            {serviceCards.map((service) => (
+              <ServiceCard key={service.href} {...service} imageAlt={`${service.title} in ${location.name}`} />
             ))}
           </div>
         </div>
@@ -244,65 +230,80 @@ export default async function LocationPage({
 
       <ReviewsSection locationName={location.name} />
 
-      {/* SEO Content */}
+      {/* Residential / Commercial / AMC */}
       <section className="py-16 bg-gray-50 dark:bg-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-blue-950 dark:text-white mb-4">
-              Professional Pest Control in {location.name}, Mumbai
+              Home &amp; Commercial Pest Control in {location.name}
             </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto">
-              RemovePest provides certified, eco-friendly pest control services in {location.name}. {location.description} Our expert technicians use WHO-approved treatments to permanently eliminate cockroaches, termites, rodents, bedbugs, mosquitoes, and more.
-            </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-6 bg-white dark:bg-slate-700 rounded-lg shadow-sm">
               <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-3">Residential Pest Control in {location.name}</h3>
-              <p className="text-gray-600 dark:text-gray-300">Complete home pest control for flats, bungalows, and housing societies in {location.name}. Child-safe, pet-friendly treatments with long-lasting results.</p>
+              <p className="text-gray-600 dark:text-gray-300">Pest control for flats, bungalows and housing societies in {location.name}. Child-safe, pet-friendly treatments with long-lasting results.</p>
             </div>
             <div className="p-6 bg-white dark:bg-slate-700 rounded-lg shadow-sm">
               <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-3">Commercial Pest Control in {location.name}</h3>
-              <p className="text-gray-600 dark:text-gray-300">FSSAI-compliant pest management for restaurants, offices, hotels, and warehouses in {location.name}. Documentation provided for health audits.</p>
+              <p className="text-gray-600 dark:text-gray-300">FSSAI-compliant pest management for restaurants, offices, hotels and warehouses in {location.name}, with service reports for health audits.</p>
             </div>
             <div className="p-6 bg-white dark:bg-slate-700 rounded-lg shadow-sm">
               <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-3">AMC Services in {location.name}</h3>
-              <p className="text-gray-600 dark:text-gray-300">Annual Maintenance Contracts available for {location.name} residents and businesses. Scheduled visits, priority service, and free re-treatments included.</p>
+              <p className="text-gray-600 dark:text-gray-300">Annual Maintenance Contracts for {location.name} homes, societies and businesses: scheduled visits, priority service and free re-treatments.</p>
             </div>
           </div>
         </div>
       </section>
 
       <FaqSection
-        title={`Frequently Asked Questions — Pest Control in ${location.name}`}
-        subtitle={`Common questions about our pest control services in ${location.name}, Mumbai.`}
-        faqs={[
-          { q: `Do you provide pest control in ${location.name}?`, a: `Yes! We provide full pest control services across ${location.name}, Mumbai. ${location.description} Same-day and next-day appointments are available.` },
-          { q: 'How long does a pest control treatment take?', a: 'Most standard treatments take 1–3 hours depending on property size and pest type. Termite and bedbug treatments may require additional follow-up visits for complete elimination.' },
-          { q: `Are your chemicals safe for children and pets in ${location.name}?`, a: 'Yes. We use only government-approved, WHO-certified chemicals that are safe for families and pets after the recommended drying time of 2–4 hours post-treatment.' },
-          { q: `Do you offer a warranty on treatments in ${location.name}?`, a: 'Yes, we provide a service warranty from 3 months to 1 year. If pests return within the warranty period, we offer free re-treatment at no additional cost.' },
-          { q: `How much does pest control cost in ${location.name}?`, a: 'Pricing starts from ₹500 and varies by property size, pest type, and treatment method. Contact us for a free inspection and customized quote with no hidden charges.' },
-          { q: `Do I need to vacate my home during treatment in ${location.name}?`, a: 'For most treatments, we recommend staying out for 2–4 hours. For intensive treatments like termite or bed bug control, 4–8 hours may be required. Our team will provide full pre- and post-treatment instructions.' },
-          { q: `How many treatments are needed to eliminate termites in ${location.name}?`, a: 'Termite control typically requires 2–3 sessions using soil treatment, baiting systems, and wood treatment. A 1-year service warranty is included.' },
-          { q: `Can pest control be done in a rented flat in ${location.name}?`, a: `Absolutely. We regularly service rented flats and housing societies across ${location.name}. We also work with building management offices for AMC and bulk bookings.` },
-          { q: 'What preparation is needed before pest control?', a: 'Clear kitchen cabinets, remove food from countertops, cover drinking water, and keep children and pets away. Our technicians provide a full pre-treatment checklist at booking.' },
-          { q: `Do you provide pest control for restaurants and offices in ${location.name}?`, a: `Yes. We specialize in commercial pest control for restaurants, hotels, hospitals, and warehouses in ${location.name}. FSSAI-compliant with audit documentation provided.` },
-          { q: `Is a free inspection available in ${location.name}?`, a: `Yes, we offer a free pest inspection for all new customers in ${location.name}. Our expert will assess the infestation, identify entry points, and recommend the most effective and affordable treatment plan.` },
-          { q: `How do I book pest control in ${location.name}?`, a: `Call +91-94203 00006, fill out our contact form, or send a WhatsApp message. We offer same-day and next-day appointments in ${location.name} with flexible scheduling.` },
-        ]}
+        title={`Pest Control in ${location.name} — FAQs`}
+        subtitle={`Common questions about our pest control services in ${label}.`}
+        faqs={faqs}
       />
+
+      {/* Nearby areas — internal links within the same region */}
+      {nearby.length > 0 && (
+        <section className="py-12 bg-white dark:bg-slate-900">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-bold text-blue-950 dark:text-white mb-6 text-center">
+              Pest Control Near {location.name}
+            </h2>
+            <ul className="flex flex-wrap justify-center gap-3">
+              {nearby.map((n) => (
+                <li key={n.slug}>
+                  <Link
+                    href={`/locations/${n.slug}`}
+                    className="inline-block bg-gray-100 dark:bg-slate-700 hover:bg-blue-600 hover:text-white text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium transition"
+                  >
+                    Pest control in {n.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/locations"
+                  className="inline-block border border-blue-600 text-blue-600 dark:text-blue-400 px-4 py-2 rounded-full text-sm font-medium transition hover:bg-blue-600 hover:text-white"
+                >
+                  All service areas →
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="py-16 bg-gradient-to-r from-blue-950 to-blue-900 dark:from-slate-900 dark:to-slate-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold mb-6">Book Pest Control in {location.name} Today</h2>
-          <p className="text-xl text-blue-100 mb-8">Free inspection available. Same-day service across {location.name}, Mumbai.</p>
+          <p className="text-xl text-blue-100 mb-8">Free inspection. Same-day service across {label}.</p>
           <div className="space-y-4 sm:space-y-0 sm:space-x-4 flex flex-col sm:flex-row justify-center">
-            <a href="tel:+919420300006" className="bg-yellow-400 hover:bg-yellow-500 text-blue-950 font-bold py-3 px-8 rounded-lg transition inline-block">
-              Call Now: +91-94203 00006
+            <a href={BUSINESS.phoneHref} className="bg-yellow-400 hover:bg-yellow-500 text-blue-950 font-bold py-3 px-8 rounded-lg transition inline-block">
+              Call Now: {BUSINESS.phoneDisplay}
             </a>
-            <a href="/contact" className="border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-blue-950 font-bold py-3 px-8 rounded-lg transition inline-block">
+            <Link href="/contact" className="border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-blue-950 font-bold py-3 px-8 rounded-lg transition inline-block">
               Book Free Inspection
-            </a>
+            </Link>
           </div>
         </div>
       </section>

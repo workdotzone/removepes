@@ -32,7 +32,7 @@ export default function Footer() {
               <Image src="/images/logo.png" alt="RemovePest Logo" width={140} height={56} className="h-14 w-auto" unoptimized />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-5">
-              Mumbai&apos;s most trusted pest control company since 2008. Certified experts, eco-friendly methods, 99.8% success rate.
+              Mumbai&apos;s most trusted pest control company since 2010. Certified experts, eco-friendly methods, 99.8% success rate.
             </p>
             <div className="flex gap-3">
               <a href="tel:+919420300006" className="flex items-center gap-2 bg-blue-800 hover:bg-blue-700 px-3 py-2 rounded-lg text-sm transition">
@@ -49,6 +49,7 @@ export default function Footer() {
                 { label: 'Home', href: '/' },
                 { label: 'About Us', href: '/about' },
                 { label: 'Services', href: '/services' },
+              { label: 'Service Areas', href: '/locations' },
                 { label: 'Gallery', href: '/gallery' },
                 { label: 'Contact Us', href: '/contact' },
               ].map((item) => (

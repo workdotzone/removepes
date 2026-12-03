@@ -1,12 +1,15 @@
 import HeroSection from '../components/HeroSection';
 import ServiceCard from '../components/ServiceCard';
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
 
-export const metadata: Metadata = {
-  title: "Pest Control Services in Mumbai | Cockroach, Termite, Rodent & More",
-  description: "Complete pest control services in Mumbai. Cockroach, termite, rodent, bedbug, mosquito control & more. Professional, safe, eco-friendly. Call +91-94203 00006.",
-  keywords: "pest control services Mumbai, cockroach control, termite control, rodent control, bedbug treatment, mosquito control, professional pest management",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Pest Control Services in Mumbai – Cockroach, Termite & More",
+  description: "All RemovePest services in Mumbai: cockroach, termite, bed bug, rodent, mosquito, fly, ant, bird, bee & sanitization. Free inspection. Call +91-94203 00006.",
+  path: '/services',
+  keywords: ["pest control services Mumbai","types of pest control","cockroach control Mumbai","termite control Mumbai"],
+});
+
 
 export default function Services() {
   const allServices = [

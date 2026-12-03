@@ -1,69 +1,68 @@
-import { NextResponse } from 'next/server';
+import { BUSINESS, SITE_URL } from '../lib/site';
+import { serviceList } from '../lib/services';
+import { locationsByRegion, regionOrder, regions } from '../lib/locations';
 
-const content = `# RemovePest — Professional Pest Control Services in Mumbai
+export const dynamic = 'force-static';
 
-> RemovePest provides certified, eco-friendly pest control services across Mumbai, Navi Mumbai, and Thane. 15+ years of experience, 5000+ satisfied customers, 24/7 emergency service available.
+function build() {
+  const services = serviceList
+    .map((s) => `- [${s.name}](${SITE_URL}/services/${s.slug}): ${s.description}`)
+    .join('\n');
 
-## About
+  const areas = regionOrder
+    .map((r) => {
+      const list = locationsByRegion(r);
+      if (!list.length) return '';
+      return `### ${regions[r].label}\n\n${list
+        .map((l) => `- [Pest control in ${l.name}](${SITE_URL}/locations/${l.slug})`)
+        .join('\n')}`;
+    })
+    .filter(Boolean)
+    .join('\n\n');
 
-RemovePest is Mumbai's trusted pest management company offering safe, effective, and affordable pest control solutions for homes, offices, and commercial establishments.
+  return `# ${BUSINESS.name} — Pest Control Services in Mumbai
 
-- Phone: +91-94203-00006
-- Email: info@removepest.in
-- Website: https://removepest.in
-- Service Area: Mumbai, Navi Mumbai, Thane (Maharashtra, India)
-- Operating Hours: 24/7, 365 days a year
+> ${BUSINESS.name} (also known as ${BUSINESS.legalName}) is a pest control company based in Bandra West, Mumbai, India, operating since ${BUSINESS.foundingYear}. It treats cockroaches, termites, bed bugs, rodents, mosquitoes and other pests for homes, housing societies and businesses across Mumbai, Thane and Navi Mumbai, 24/7, with a free inspection.
+
+## Key facts
+
+- Name: ${BUSINESS.name}
+- Phone / WhatsApp: ${BUSINESS.phoneDisplay} (24 hours, 7 days)
+- Email: ${BUSINESS.email}
+- Address: ${BUSINESS.address.streetAddress}, ${BUSINESS.address.addressLocality}, ${BUSINESS.cityLine}, India
+- Google Maps: ${BUSINESS.mapsUrl}
+- Website: ${SITE_URL}
+- Service area: Mumbai, Thane, Navi Mumbai, Mira-Bhayandar, Vasai-Virar (Maharashtra, India)
+- Pricing: general pest control from ₹500; final price depends on property size, pest and treatment
+- Free inspection: yes, for new customers
+- Warranty: 3 months to 1 year depending on the service, with free re-treatment if pests return
+- Customers: business-reported 5000+ customers served
 
 ## Services
 
-- [Cockroach Control](https://removepest.in/services/cockroach-control)
-- [Termite Control](https://removepest.in/services/termite-control)
-- [Rodent Control](https://removepest.in/services/rodent-control)
-- [Bed Bug Control](https://removepest.in/services/bed-bugs-control)
-- [Mosquito Control](https://removepest.in/services/mosquito-control)
-- [Fly Control](https://removepest.in/services/fly-control)
-- [Ants Control](https://removepest.in/services/ants-control)
-- [Spider Control](https://removepest.in/services/spider-control)
-- [Wood Borer Control](https://removepest.in/services/wood-borer-control)
-- [Honey Bee Control](https://removepest.in/services/honey-bee-control)
-- [Bird Nesting Control](https://removepest.in/services/bird-nesting-control)
-- [Sanitization Services](https://removepest.in/services/sanitization)
-- [General Pest Control](https://removepest.in/services/general-pest-control)
-- [Weed Control](https://removepest.in/services/weed-control)
+${services}
 
-## Key Pages
+## Key pages
 
-- [Home](https://removepest.in/)
-- [All Services](https://removepest.in/services)
-- [About Us](https://removepest.in/about)
-- [Gallery](https://removepest.in/gallery)
-- [Contact Us](https://removepest.in/contact)
+- [Home](${SITE_URL}/)
+- [All services](${SITE_URL}/services)
+- [Service areas](${SITE_URL}/locations)
+- [About](${SITE_URL}/about)
+- [Gallery](${SITE_URL}/gallery)
+- [Contact / booking](${SITE_URL}/contact)
 
-## Coverage Areas in Mumbai
+## Service areas
 
-Andheri, Bandra, Borivali, Chembur, Dadar, Dahisar, Ghatkopar, Goregaon,
-Jogeshwari, Kandivali, Kurla, Malad, Mulund, Powai, Santacruz, Thane,
-Navi Mumbai, Vile Parle, Vikhroli, Worli, Colaba, Fort, Bhandup, Bhiwandi,
-Vasai, Virar, Nalasopara, Mira Road, Dombivali, Kalyan, and 70+ more areas.
-
-## Why Choose RemovePest
-
-- 15+ years of professional experience
-- Government certified and licensed pest controllers
-- Eco-friendly, child and pet safe treatments
-- Free inspection and site assessment
-- 30-day service guarantee
-- Trained and uniformed technicians
-- ISO certified processes
+${areas}
 
 ## Sitemap
 
-Full sitemap available at: https://removepest.in/sitemap.xml
+${SITE_URL}/sitemap.xml
 `;
+}
 
 export async function GET() {
-  return new NextResponse(content, {
-    status: 200,
+  return new Response(build(), {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',

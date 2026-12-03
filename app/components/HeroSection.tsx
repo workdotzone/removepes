@@ -6,13 +6,15 @@ export default function HeroSection({
   subtitle, 
   image,
   showContactForm = false,
-  heroImage
+  heroImage,
+  heroImageAlt = 'RemovePest technician providing professional pest control in Mumbai',
 }: {
   title: string;
   subtitle: string;
   image?: string;
   showContactForm?: boolean;
   heroImage?: string;
+  heroImageAlt?: string;
 }) {
   return (
     <div className="relative bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 dark:from-slate-900 dark:via-slate-800 dark:to-slate-700 text-white py-20 sm:py-32 overflow-hidden">
@@ -38,7 +40,7 @@ export default function HeroSection({
                 <div className="relative w-full h-64 sm:h-80 rounded-lg overflow-hidden shadow-2xl">
                   <Image
                     src={heroImage}
-                    alt="Professional pest control services in Mumbai — RemovePest"
+                    alt={heroImageAlt}
                     fill
                     className="object-cover"
                     priority
@@ -68,7 +70,7 @@ export default function HeroSection({
                 <div className="relative w-full h-64 sm:h-80 mt-8 rounded-lg overflow-hidden shadow-2xl">
                   <Image
                     src={heroImage}
-                    alt="Professional pest control technician at work in Mumbai"
+                    alt={heroImageAlt}
                     fill
                     className="object-cover"
                     priority

@@ -1,78 +1,33 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from './lib/site';
 
-const BASE_URL = 'https://removepest.in';
+// Search engines and AI/answer-engine crawlers are all allowed.
+// Do NOT disallow /_next/ — Google needs the JS/CSS there to render pages.
+const AI_AND_SEARCH_BOTS = [
+  'Googlebot',
+  'Google-Extended',
+  'Bingbot',
+  'Applebot',
+  'Applebot-Extended',
+  'DuckDuckBot',
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+  'meta-externalagent',
+  'CCBot',
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      // All search engine crawlers
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
-      // Google
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
-      // Bing
-      {
-        userAgent: 'Bingbot',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
-      // ChatGPT / OpenAI
-      {
-        userAgent: 'GPTBot',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
-      // OpenAI search crawler
-      {
-        userAgent: 'OAI-SearchBot',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
-      // ChatGPT user-triggered browsing
-      {
-        userAgent: 'ChatGPT-User',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
-      // Anthropic Claude
-      {
-        userAgent: 'ClaudeBot',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
-      // Perplexity AI
-      {
-        userAgent: 'PerplexityBot',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
-      // Meta AI
-      {
-        userAgent: 'meta-externalagent',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
-      // Apple
-      {
-        userAgent: 'Applebot',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
-      // DuckDuckGo
-      {
-        userAgent: 'DuckDuckBot',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
-      },
+      { userAgent: '*', allow: '/', disallow: ['/api/'] },
+      { userAgent: AI_AND_SEARCH_BOTS, allow: '/', disallow: ['/api/'] },
     ],
-    sitemap: `${BASE_URL}/sitemap.xml`,
-    host: BASE_URL,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

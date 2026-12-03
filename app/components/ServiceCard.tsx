@@ -8,6 +8,7 @@ export default function ServiceCard({
   features,
   image,
   href,
+  imageAlt,
 }: {
   icon?: string;
   title: string;
@@ -15,6 +16,7 @@ export default function ServiceCard({
   features: string[];
   image?: string;
   href?: string;
+  imageAlt?: string;
 }) {
   const Wrapper = href ? Link : 'div';
   return (
@@ -24,7 +26,7 @@ export default function ServiceCard({
         <div className="w-full h-48 bg-gray-200 dark:bg-slate-700 overflow-hidden">
           <Image
             src={image}
-            alt={title}
+            alt={imageAlt ?? `${title} service by RemovePest`}
             width={370}
             height={255}
             className="w-full h-full object-cover"

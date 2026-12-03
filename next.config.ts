@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // Duplicate location pages consolidated (same area, two spellings)
+      { source: '/locations/bhayander', destination: '/locations/bhayandar', permanent: true },
+      { source: '/locations/mumbai-cst', destination: '/locations/cst', permanent: true },
+
       // Static pages
       { source: '/about.html', destination: '/about', permanent: true },
       { source: '/contact.html', destination: '/contact', permanent: true },
@@ -38,7 +42,7 @@ const nextConfig: NextConfig = {
       { source: '/pest-control-service-bandra.html', destination: '/locations/bandra', permanent: true },
       { source: '/pest-control-service-bhandup.html', destination: '/locations/bhandup', permanent: true },
       { source: '/pest-control-service-bhayandar.html', destination: '/locations/bhayandar', permanent: true },
-      { source: '/pest-control-service-bhayander.html', destination: '/locations/bhayander', permanent: true },
+      { source: '/pest-control-service-bhayander.html', destination: '/locations/bhayandar', permanent: true },
       { source: '/pest-control-service-bhiwandi.html', destination: '/locations/bhiwandi', permanent: true },
       { source: '/pest-control-service-boisar.html', destination: '/locations/boisar', permanent: true },
       { source: '/pest-control-service-borivali.html', destination: '/locations/borivali', permanent: true },
@@ -75,7 +79,7 @@ const nextConfig: NextConfig = {
       { source: '/pest-control-service-mira-road.html', destination: '/locations/mira-road', permanent: true },
       { source: '/pest-control-service-mulund.html', destination: '/locations/mulund', permanent: true },
       { source: '/pest-control-service-mumbai-central.html', destination: '/locations/mumbai-central', permanent: true },
-      { source: '/pest-control-service-mumbai-cst.html', destination: '/locations/mumbai-cst', permanent: true },
+      { source: '/pest-control-service-mumbai-cst.html', destination: '/locations/cst', permanent: true },
       { source: '/pest-control-service-nahur.html', destination: '/locations/nahur', permanent: true },
       { source: '/pest-control-service-naigaon.html', destination: '/locations/naigaon', permanent: true },
       { source: '/pest-control-service-nalasopara.html', destination: '/locations/nalasopara', permanent: true },

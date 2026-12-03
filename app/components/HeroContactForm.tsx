@@ -52,7 +52,7 @@ export default function HeroContactForm() {
       {submitted ? (
         <div className="text-center py-8">
           <div className="text-4xl mb-4">✓</div>
-          <p className="text-green-600 dark:text-green-400 font-semibold">Thank you! We'll contact you soon.</p>
+          <p className="text-green-600 dark:text-green-400 font-semibold">Thank you! We&apos;ll contact you soon.</p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">

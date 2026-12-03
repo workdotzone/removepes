@@ -1,11 +1,14 @@
 import HeroSection from '../components/HeroSection';
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
 
-export const metadata: Metadata = {
-  title: "Pest Control Project Gallery | Before & After | RemovePest Mumbai",
-  description: "See our successful pest control projects in Mumbai. Before and after photos of cockroach, termite, rodent & bedbug treatment. 99.8% success rate.",
-  keywords: "pest control gallery, before after pest control, pest control projects Mumbai, successful pest treatment",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Pest Control Work Gallery – Before & After | RemovePest Mumbai",
+  description: "Before-and-after photos of RemovePest projects in Mumbai: cockroach, termite, rodent and bed bug treatments for homes, restaurants, offices and warehouses.",
+  path: '/gallery',
+  keywords: ["pest control before after","pest control projects Mumbai"],
+});
+
 
 export default function Gallery() {
   const projects = [
