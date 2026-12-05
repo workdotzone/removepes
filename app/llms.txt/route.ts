@@ -1,7 +1,7 @@
 import { BUSINESS, SITE_URL } from '../lib/site';
 import { serviceList } from '../lib/services';
 import { locationsByRegion, regionOrder, regions } from '../lib/locations';
-import { blogPosts } from '../content/blog';
+import { getAllPosts } from '../lib/blog';
 
 export const dynamic = 'force-static';
 
@@ -45,7 +45,7 @@ ${services}
 
 ## Guides
 
-${blogPosts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`).join('\n')}
+${getAllPosts().map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`).join('\n')}
 
 ## Key pages
 

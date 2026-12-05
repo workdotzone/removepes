@@ -3,6 +3,7 @@ import ServiceCard from './components/ServiceCard';
 import ReviewsSection from './components/ReviewsSection';
 import FaqSection from './components/FaqSection';
 import SeoArticle from './components/SeoArticle';
+import LatestGuides from './components/LatestGuides';
 import { homeArticle } from './content/home';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -175,6 +176,8 @@ export default function Home() {
         subtitle="Everything you need to know about our pest control services in Mumbai."
         faqs={homeFaqs}
       />
+
+      <LatestGuides />
 
       <section className="py-16 bg-gradient-to-r from-blue-950 to-blue-900 dark:from-slate-900 dark:to-slate-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

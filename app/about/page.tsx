@@ -1,6 +1,8 @@
 import HeroSection from '../components/HeroSection';
 import type { Metadata } from "next";
 import { pageMetadata } from "../lib/site";
+import SeoArticle from "../components/SeoArticle";
+import { aboutArticle } from "../content/about";
 
 export const metadata: Metadata = pageMetadata({
   title: "About RemovePest – Pest Control Company in Mumbai Since 2010",
@@ -168,6 +170,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <SeoArticle article={aboutArticle} />
 
       {/* CTA */}
       <section className="py-16 bg-gradient-to-r from-blue-950 to-blue-900 dark:from-slate-900 dark:to-slate-800 text-white">

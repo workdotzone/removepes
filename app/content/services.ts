@@ -1,4 +1,6 @@
 import type { Article } from './types';
+import { moreServiceSections1 } from './services-more-1';
+import { moreServiceSections2 } from './services-more-2';
 
 export const serviceArticles: Record<string, Article> = {
   'cockroach-control': {
@@ -546,3 +548,9 @@ export const serviceArticles: Record<string, Article> = {
     ],
   },
 };
+
+// Append the extra, in-depth sections to each service article.
+for (const [slug, extra] of Object.entries({ ...moreServiceSections1, ...moreServiceSections2 })) {
+  const article = serviceArticles[slug];
+  if (article) article.sections = [...article.sections, ...extra];
+}

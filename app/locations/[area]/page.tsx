@@ -4,6 +4,7 @@ import ReviewsSection from '../../components/ReviewsSection';
 import FaqSection from '../../components/FaqSection';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import SeoArticle from '../../components/SeoArticle';
+import LatestGuides from '../../components/LatestGuides';
 import { locationArticles } from '../../content/locations';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -264,6 +265,8 @@ export default async function LocationPage({
         subtitle={`Common questions about our pest control services in ${label}.`}
         faqs={faqs}
       />
+
+      <LatestGuides areaSlug={area} areaName={location.name} />
 
       {/* Nearby areas — internal links within the same region */}
       {nearby.length > 0 && (
