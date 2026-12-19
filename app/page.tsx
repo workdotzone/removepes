@@ -1,13 +1,12 @@
 import HeroSection from './components/HeroSection';
 import ServiceCard from './components/ServiceCard';
-import ReviewsSection from './components/ReviewsSection';
 import FaqSection from './components/FaqSection';
 import SeoArticle from './components/SeoArticle';
 import LatestGuides from './components/LatestGuides';
 import { homeArticle } from './content/home';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { faqJsonLd, ldJson, pageMetadata, webPageJsonLd } from './lib/site';
+import { BUSINESS, faqJsonLd, ldJson, pageMetadata, webPageJsonLd } from './lib/site';
 import { locations } from './lib/locations';
 
 const homeSummary =
@@ -123,7 +122,16 @@ export default function Home() {
         </div>
       </section>
 
-      <ReviewsSection />
+      {/* Link to the real reviews rather than copying them here. */}
+      <section className="py-12 bg-slate-900 text-center">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-white mb-4">Read Our Reviews on Google</h2>
+          <p className="text-slate-300 text-lg mb-6">See what customers say on our Google Business Profile, or leave a review if we have treated your home or business.</p>
+          <a href={BUSINESS.gbpUrl} target="_blank" rel="noopener noreferrer" className="inline-block bg-white hover:bg-gray-100 text-gray-800 font-bold py-3 px-6 rounded-xl transition">
+            See Google reviews
+          </a>
+        </div>
+      </section>
 
       <section className="py-16 bg-gray-50 dark:bg-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -139,8 +147,8 @@ export default function Home() {
           <div className="bg-white dark:bg-slate-700 p-8 rounded-lg shadow-lg">
             <h3 className="text-2xl font-bold text-blue-950 dark:text-white mb-4">Our Location - Bandra West, Mumbai</h3>
             <p className="text-gray-700 dark:text-gray-300 text-lg mb-3">📍 Flat 09, Sarita CHS, Building 24, Reclamation, Bandra West, Mumbai - 400050</p>
-            <p className="text-gray-700 dark:text-gray-300 text-lg mb-3">📞 <a href="tel:+919420300006" className="text-blue-600 dark:text-blue-400 hover:underline font-semibold">+91-94203 00006</a></p>
-            <p className="text-gray-700 dark:text-gray-300 text-lg">📧 <a href="mailto:info@removepest.in" className="text-blue-600 dark:text-blue-400 hover:underline font-semibold">info@removepest.in</a></p>
+            <p className="text-gray-700 dark:text-gray-300 text-lg mb-3">📞 <a href="tel:+919420300006" className="text-blue-600 dark:text-blue-300 hover:underline font-semibold">+91-94203 00006</a></p>
+            <p className="text-gray-700 dark:text-gray-300 text-lg">📧 <a href="mailto:info@removepest.in" className="text-blue-600 dark:text-blue-300 hover:underline font-semibold">info@removepest.in</a></p>
           </div>
         </div>
       </section>

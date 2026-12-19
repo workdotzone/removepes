@@ -5,7 +5,7 @@ import { locations } from './lib/locations';
 import { BLOG_CATEGORIES, getAllPosts, pageCount, postsInCategory, type BlogCategory } from './lib/blog';
 
 // Bump when page content meaningfully changes — search engines use this as a recrawl hint.
-const LAST_MODIFIED = new Date('2026-12-03');
+const LAST_MODIFIED = new Date('2026-12-19');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();

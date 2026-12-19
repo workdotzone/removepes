@@ -15,7 +15,7 @@ export default function Footer() {
             <a href="tel:+919420300006" className="bg-blue-950 hover:bg-blue-900 text-white font-bold py-2 px-5 rounded-lg transition text-sm">
               📞 Call Now
             </a>
-            <a href="https://wa.me/919420300006" target="_blank" rel="noopener noreferrer" className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-5 rounded-lg transition text-sm">
+            <a href="https://wa.me/919420300006" target="_blank" rel="noopener noreferrer" className="bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-5 rounded-lg transition text-sm">
               💬 WhatsApp
             </a>
           </div>
@@ -29,7 +29,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <div className="mb-4">
-              <Image src="/images/logo.png" alt="RemovePest Logo" width={140} height={56} className="h-14 w-auto" unoptimized />
+              <Image src="/images/logo.png" alt="RemovePest Logo" width={140} height={56} className="h-14 w-auto" />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-5">
               Mumbai&apos;s most trusted pest control company since 2010. Certified experts, eco-friendly methods, 99.8% success rate.
@@ -43,7 +43,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-bold text-base mb-5 pb-2 border-b border-blue-800 uppercase tracking-wider">Quick Links</h4>
+            <h2 className="text-white font-bold text-base mb-5 pb-2 border-b border-blue-800 uppercase tracking-wider">Quick Links</h2>
             <ul className="space-y-3">
               {[
                 { label: 'Home', href: '/' },
@@ -65,7 +65,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="text-white font-bold text-base mb-5 pb-2 border-b border-blue-800 uppercase tracking-wider">Our Services</h4>
+            <h2 className="text-white font-bold text-base mb-5 pb-2 border-b border-blue-800 uppercase tracking-wider">Our Services</h2>
             <ul className="space-y-3">
               {[
                 { label: 'Cockroach Control', slug: 'cockroach-control' },
@@ -88,7 +88,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-white font-bold text-base mb-5 pb-2 border-b border-blue-800 uppercase tracking-wider">Contact Us</h4>
+            <h2 className="text-white font-bold text-base mb-5 pb-2 border-b border-blue-800 uppercase tracking-wider">Contact Us</h2>
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <span className="text-yellow-400 mt-0.5">📞</span>
@@ -127,9 +127,9 @@ export default function Footer() {
           {/* GMB Info */}
           <div className="flex flex-col justify-between gap-5">
             <div>
-              <h4 className="text-white font-bold text-base mb-3 flex items-center gap-2">
+              <h2 className="text-white font-bold text-base mb-3 flex items-center gap-2">
                 <span className="text-yellow-400">📍</span> Find Us on Google Maps
-              </h4>
+              </h2>
               <p className="text-gray-400 text-sm mb-1">Remove Pest Control Mumbai</p>
               <p className="text-gray-400 text-sm mb-4">
                 Flat 09, Sarita CHS, Building 24,<br />
@@ -154,7 +154,7 @@ export default function Footer() {
                 href="https://wa.me/919420300006?text=Hello%2C%20I%20need%20pest%20control%20services."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition text-sm"
+                className="flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-4 rounded-lg transition text-sm"
               >
                 💬 WhatsApp Us
               </a>
@@ -198,10 +198,10 @@ export default function Footer() {
 
         {/* Divider + Bottom Bar */}
         <div className="border-t border-blue-900 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm text-center md:text-left">
+          <p className="text-gray-400 text-sm text-center md:text-left">
             © {new Date().getFullYear()} <span className="text-yellow-400 font-semibold">RemovePest</span>. All rights reserved. | Professional Pest Control Services in Mumbai
           </p>
-          <div className="flex flex-wrap justify-center gap-4 text-gray-500 text-xs">
+          <div className="flex flex-wrap justify-center gap-4 text-gray-400 text-xs">
             <Link href="/about" className="hover:text-yellow-400 transition">About</Link>
             <Link href="/services" className="hover:text-yellow-400 transition">Services</Link>
             <Link href="/contact" className="hover:text-yellow-400 transition">Contact</Link>

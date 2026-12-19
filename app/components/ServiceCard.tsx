@@ -30,7 +30,7 @@ export default function ServiceCard({
             width={370}
             height={255}
             className="w-full h-full object-cover"
-            unoptimized
+            sizes="(min-width: 1280px) 290px, (min-width: 768px) 50vw, 100vw"
           />
         </div>
       )}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import BlogIndex, { BLOG_DESCRIPTION } from '../../BlogIndex';
+import BlogIndex from '../../BlogIndex';
 import { pageCount } from '../../../lib/blog';
 import { pageMetadata } from '../../../lib/site';
 
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ page: str
   const { page } = await params;
   return pageMetadata({
     title: `Pest Control Blog – Page ${page} | RemovePest`,
-    description: `${BLOG_DESCRIPTION} Page ${page}.`,
+    description: `Page ${page} of the RemovePest blog: more pest control guides for homes, societies and businesses in Mumbai, Thane and Navi Mumbai.`,
     path: `/blog/page/${page}`,
   });
 }

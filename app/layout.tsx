@@ -14,6 +14,7 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  preload: false,
   subsets: ["latin"],
 });
 
@@ -55,11 +56,11 @@ export const metadata: Metadata = {
     siteName: BUSINESS.name,
     type: "website",
     locale: "en_IN",
-    images: [{ url: "/images/hero/banner.png", width: 1200, height: 630, alt: "RemovePest — professional pest control services in Mumbai" }],
+    images: [{ url: "/images/hero/og.jpg", width: 1200, height: 630, alt: "RemovePest — professional pest control services in Mumbai" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/images/hero/banner.png"],
+    images: ["/images/hero/og.jpg"],
   },
   icons: {
     icon: "/favicon.ico",

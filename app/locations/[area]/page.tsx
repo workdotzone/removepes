@@ -1,10 +1,8 @@
 import HeroSection from '../../components/HeroSection';
-import ServiceCard from '../../components/ServiceCard';
-import ReviewsSection from '../../components/ReviewsSection';
 import FaqSection from '../../components/FaqSection';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import SeoArticle from '../../components/SeoArticle';
-import LatestGuides from '../../components/LatestGuides';
+import AreaGuides from '../../components/AreaGuides';
 import { locationArticles } from '../../content/locations';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -64,7 +62,7 @@ export async function generateMetadata({
       `pest control near me ${location.name}`,
     ],
     image: {
-      url: '/images/hero/banner.png',
+      url: '/images/hero/og.jpg',
       width: 1200,
       height: 630,
       alt: `Pest control services in ${label} by RemovePest`,
@@ -89,12 +87,8 @@ export default async function LocationPage({
 
   const faqs = [
     { q: `Do you provide pest control in ${location.name}?`, a: `Yes. RemovePest provides pest control across ${label}. ${location.description} Same-day and next-day appointments are available — call ${BUSINESS.phoneDisplay}.` },
-    { q: `Which pests are most common in ${location.name}?`, a: `In ${location.name} and the wider ${region.label} area we most often treat ${region.commonPests.map((p) => p.pest.toLowerCase()).join(', ')}. ${region.context}` },
+    { q: `Which pests are most common in ${location.name}?`, a: `In ${location.name} and the wider ${region.label} area we most often treat ${region.commonPests.map((p) => p.pest.toLowerCase()).join(', ')}.` },
     { q: `How much does pest control cost in ${location.name}?`, a: 'General pest control starts from ₹500 for a small flat. The final price depends on property size, pest type and treatment method. We give a free inspection and a written quote with no hidden charges.' },
-    { q: 'How long does a pest control treatment take?', a: 'Most standard treatments take 1–3 hours depending on property size and pest type. Termite and bed bug treatments usually need a follow-up visit for complete elimination.' },
-    { q: `Are your chemicals safe for children and pets?`, a: 'Yes. We use government-approved (CIB&RC registered) chemicals and odourless gel baits. Most homes can be re-occupied 2–4 hours after spray treatment.' },
-    { q: `Do you offer a warranty on treatments in ${location.name}?`, a: 'Yes. Depending on the service, the warranty runs from 3 months to 1 year. If pests return within the warranty period, re-treatment is free.' },
-    { q: `Do I need to leave my home during treatment?`, a: 'For spray treatments we recommend staying out for 2–4 hours. Gel baiting needs no evacuation. Termite and bed bug treatments may need 4–8 hours. Our team shares a full pre- and post-treatment checklist.' },
     { q: `Can pest control be done in a rented flat or housing society in ${location.name}?`, a: `Yes. We regularly service rented flats and housing societies in ${location.name}, and offer Annual Maintenance Contracts (AMC) for societies and building management.` },
     { q: `Do you provide pest control for restaurants and offices in ${location.name}?`, a: `Yes. We handle commercial pest control for restaurants, hotels, offices, hospitals and warehouses in ${location.name}, with FSSAI-compliant service reports for audits.` },
     { q: `How do I book pest control in ${location.name}?`, a: `Call or WhatsApp ${BUSINESS.phoneDisplay}, or fill in the contact form. We are available 24/7 and offer same-day visits in ${location.name}.` },
@@ -223,38 +217,19 @@ export default async function LocationPage({
               Complete pest management for every type of pest problem in {location.name}.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {/* Names only: the details live on the service pages, not repeated on every area page. */}
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {serviceCards.map((service) => (
-              <ServiceCard key={service.href} {...service} imageAlt={`${service.title} in ${location.name}`} />
+              <li key={service.href}>
+                <Link
+                  href={service.href}
+                  className="block p-4 rounded-lg bg-white dark:bg-slate-700 border border-gray-200 dark:border-slate-600 hover:border-blue-500 font-semibold text-blue-950 dark:text-white transition"
+                >
+                  {service.title}
+                </Link>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <ReviewsSection locationName={location.name} />
-
-      {/* Residential / Commercial / AMC */}
-      <section className="py-16 bg-gray-50 dark:bg-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-blue-950 dark:text-white mb-4">
-              Home &amp; Commercial Pest Control in {location.name}
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-6 bg-white dark:bg-slate-700 rounded-lg shadow-sm">
-              <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-3">Residential Pest Control in {location.name}</h3>
-              <p className="text-gray-600 dark:text-gray-300">Pest control for flats, bungalows and housing societies in {location.name}. Child-safe, pet-friendly treatments with long-lasting results.</p>
-            </div>
-            <div className="p-6 bg-white dark:bg-slate-700 rounded-lg shadow-sm">
-              <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-3">Commercial Pest Control in {location.name}</h3>
-              <p className="text-gray-600 dark:text-gray-300">FSSAI-compliant pest management for restaurants, offices, hotels and warehouses in {location.name}, with service reports for health audits.</p>
-            </div>
-            <div className="p-6 bg-white dark:bg-slate-700 rounded-lg shadow-sm">
-              <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-3">AMC Services in {location.name}</h3>
-              <p className="text-gray-600 dark:text-gray-300">Annual Maintenance Contracts for {location.name} homes, societies and businesses: scheduled visits, priority service and free re-treatments.</p>
-            </div>
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -266,7 +241,7 @@ export default async function LocationPage({
         faqs={faqs}
       />
 
-      <LatestGuides areaSlug={area} areaName={location.name} />
+      <AreaGuides areaSlug={area} serviceSlugs={region.commonPests.map((p) => p.slug)} />
 
       {/* Nearby areas — internal links within the same region */}
       {nearby.length > 0 && (

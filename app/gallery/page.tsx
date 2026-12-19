@@ -161,7 +161,7 @@ export default function Gallery() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
             <div className="bg-white dark:bg-slate-700 p-6 rounded-lg">
               <div className="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">
                 5000+
@@ -179,12 +179,6 @@ export default function Gallery() {
                 15+
               </div>
               <p className="text-gray-600 dark:text-gray-300">Years Experience</p>
-            </div>
-            <div className="bg-white dark:bg-slate-700 p-6 rounded-lg">
-              <div className="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">
-                ⭐ 4.9
-              </div>
-              <p className="text-gray-600 dark:text-gray-300">Customer Rating</p>
             </div>
           </div>
         </div>

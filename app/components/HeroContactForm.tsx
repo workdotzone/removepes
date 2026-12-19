@@ -48,7 +48,7 @@ export default function HeroContactForm() {
 
   return (
     <div className="bg-white dark:bg-slate-800 p-6 md:p-8 rounded-lg shadow-xl">
-      <h3 className="text-2xl font-bold text-blue-950 dark:text-white mb-6">Get Free Inspection</h3>
+      <h2 className="text-2xl font-bold text-blue-950 dark:text-white mb-6">Get Free Inspection</h2>
       {submitted ? (
         <div className="text-center py-8">
           <div className="text-4xl mb-4">✓</div>

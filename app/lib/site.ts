@@ -27,6 +27,12 @@ export const BUSINESS = {
   // Google Business Profile (from the Maps embed / kgmid used on the site)
   mapsUrl: 'https://www.google.com/maps?cid=5137345068355784089',
   gbpUrl: 'https://www.google.com/search?kgmid=/g/11z92g4fpc',
+  // Official profiles (each one links back to removepest.in)
+  socialUrls: [
+    'https://www.facebook.com/RemovepestMumbai',
+    'https://www.instagram.com/removepest/',
+    'https://www.youtube.com/@removepest',
+  ],
   logo: `${SITE_URL}/images/logo.png`,
   image: `${SITE_URL}/images/hero/banner.png`,
   priceRange: '₹500 - ₹5000',
@@ -68,7 +74,7 @@ export function businessJsonLd(services: { name: string; slug: string }[]) {
         email: BUSINESS.email,
         telephone: BUSINESS.phone,
         foundingDate: BUSINESS.foundingYear,
-        sameAs: [BUSINESS.mapsUrl, BUSINESS.gbpUrl],
+        sameAs: [BUSINESS.mapsUrl, BUSINESS.gbpUrl, ...BUSINESS.socialUrls],
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: BUSINESS.phone,
@@ -101,7 +107,7 @@ export function businessJsonLd(services: { name: string; slug: string }[]) {
         address: { '@type': 'PostalAddress', ...BUSINESS.address },
         geo: { '@type': 'GeoCoordinates', ...BUSINESS.geo },
         hasMap: BUSINESS.mapsUrl,
-        sameAs: [BUSINESS.mapsUrl, BUSINESS.gbpUrl],
+        sameAs: [BUSINESS.mapsUrl, BUSINESS.gbpUrl, ...BUSINESS.socialUrls],
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',
@@ -197,7 +203,7 @@ export function pageMetadata(opts: {
 }) {
   const description = clampDescription(opts.description);
   const image = opts.image ?? {
-    url: '/images/hero/banner.png',
+    url: '/images/hero/og.jpg',
     width: 1200,
     height: 630,
     alt: 'RemovePest — professional pest control services in Mumbai',

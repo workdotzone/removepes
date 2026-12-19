@@ -43,7 +43,8 @@ export default function HeroSection({
                     alt={heroImageAlt}
                     fill
                     className="object-cover"
-                    priority
+                    sizes="(min-width: 1280px) 592px, (min-width: 1024px) 50vw, 100vw"
+                    preload
                     fetchPriority="high"
                   />
                 </div>
@@ -73,7 +74,8 @@ export default function HeroSection({
                     alt={heroImageAlt}
                     fill
                     className="object-cover"
-                    priority
+                    sizes="(min-width: 1280px) 592px, (min-width: 1024px) 50vw, 100vw"
+                    preload
                     fetchPriority="high"
                     aria-hidden="true"
                   />
