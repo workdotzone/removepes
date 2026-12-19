@@ -39,6 +39,7 @@ export const aboutArticle: Article = {
     {
       h: 'Where we work',
       p: [
+        'We have one office, in Bandra West, and a team of about 30 people who are out on visits every day. You never need to come to us: call from Malad, Vashi, Thane or anywhere else in the Mumbai region, and a technician comes to your home, office, shop or restaurant, usually the same day.',
         'Our office is at Flat 09, Sarita CHS, Building 24, Reclamation, Bandra West, Mumbai 400050. We serve South Mumbai, Central Mumbai, the western and eastern suburbs, Thane and Navi Mumbai, and we take calls 24 hours a day, 7 days a week. See all the [areas we serve](/locations), browse our [pest control services](/services), or read practical advice on our [blog](/blog).',
       ],
     },

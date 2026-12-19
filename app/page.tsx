@@ -10,7 +10,7 @@ import { BUSINESS, faqJsonLd, ldJson, pageMetadata, webPageJsonLd } from './lib/
 import { locations } from './lib/locations';
 
 const homeSummary =
-  'RemovePest is a pest control company based in Bandra West, Mumbai, operating since 2010. We treat cockroaches, termites, bed bugs, rodents, mosquitoes and other pests in homes, housing societies and businesses across Mumbai, Thane and Navi Mumbai. Inspection is free, same-day visits are available 24/7, and treatments start from ₹500. Call +91-94203 00006.';
+  'RemovePest is a pest control company based in Bandra West, Mumbai, operating since 2010. We treat cockroaches, termites, bed bugs, rodents, mosquitoes and other pests in homes, housing societies and businesses across Mumbai, Thane and Navi Mumbai. Our team of about 30 people travels to customers every day, with same-day visits available. Inspection is free, we take calls 24/7, and treatments start from ₹500. Call +91-94203 00006.';
 
 const homeFaqs = [
   { q: 'How long does a pest control treatment take?', a: 'Most standard treatments take 1–3 hours depending on the size of your property and the type of pest. Termite treatments and AMC services may require additional visits for complete elimination.' },
@@ -18,7 +18,7 @@ const homeFaqs = [
   { q: 'Do you offer a warranty on pest control services?', a: 'Yes, we provide a service warranty ranging from 3 months to 1 year. If pests return within the warranty period, we offer free re-treatment at no additional cost.' },
   { q: 'How much does pest control cost in Mumbai?', a: 'Our pricing starts from ₹500 for basic treatments and varies based on property size, pest type, and treatment method. Contact us for a free inspection and quote with no hidden charges.' },
   { q: 'Do I need to vacate my home during treatment?', a: 'For most treatments, we recommend staying out for 2–4 hours. For intensive treatments like termite or bed bug control, 4–8 hours may be needed. Our team guides you with full pre- and post-treatment instructions.' },
-  { q: 'Which areas in Mumbai do you serve?', a: 'We serve all areas of Mumbai including Andheri, Bandra, Dadar, Borivali, Dahisar, Malad, Kandivali, Powai, Thane, Navi Mumbai, Worli, Fort, and all Western and Central line localities. Same-day service available.' },
+  { q: 'Which areas in Mumbai do you serve?', a: 'We serve all areas of Mumbai including Andheri, Bandra, Dadar, Borivali, Dahisar, Malad, Kandivali, Powai, Thane, Navi Mumbai, Worli, Fort, and all Western and Central line localities. Our office is in Bandra West, and our technicians come to your home, office, shop or restaurant, usually the same day.' },
   { q: 'How many treatments are needed to eliminate termites?', a: 'Termite control typically requires 2–3 sessions for complete elimination using soil treatment, baiting systems, and wood treatment. We provide a 1-year service warranty.' },
   { q: 'Can pest control be done in a rented apartment?', a: 'Absolutely. We regularly service rented flats, societies, and commercial spaces across Mumbai. We also work with housing societies and building management offices for AMC bookings.' },
   { q: 'What preparation is needed before pest control?', a: 'Clear kitchen cabinets, remove food from countertops, cover drinking water, and keep children and pets away. Our technicians will provide a complete pre-treatment checklist when you book.' },

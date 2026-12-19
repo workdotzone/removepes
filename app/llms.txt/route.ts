@@ -33,6 +33,9 @@ function build() {
 - Address: ${BUSINESS.address.streetAddress}, ${BUSINESS.address.addressLocality}, ${BUSINESS.cityLine}, India
 - Google Maps: ${BUSINESS.mapsUrl}
 - Website: ${SITE_URL}
+- How it works: technicians travel to the customer's home, office, shop or restaurant; customers do not need to visit the office
+- Team: about ${BUSINESS.teamSize} people, with same-day visits available across the Mumbai region
+- Offices: one, in Bandra West. The area pages below are places served by visiting technicians, not branches
 - Service area: Mumbai, Thane, Navi Mumbai, Mira-Bhayandar, Vasai-Virar (Maharashtra, India)
 - Pricing: general pest control from ₹500; final price depends on property size, pest and treatment
 - Free inspection: yes, for new customers

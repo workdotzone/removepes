@@ -15,6 +15,8 @@ export const BUSINESS = {
   whatsapp: 'https://wa.me/919420300006',
   email: 'info@removepest.in',
   foundingYear: '2010',
+  /** Approximate field and office staff; customers are visited at their own address. */
+  teamSize: 30,
   address: {
     streetAddress: 'Flat 09, Sarita CHS, Building 24, Reclamation',
     addressLocality: 'Bandra West',
@@ -74,6 +76,7 @@ export function businessJsonLd(services: { name: string; slug: string }[]) {
         email: BUSINESS.email,
         telephone: BUSINESS.phone,
         foundingDate: BUSINESS.foundingYear,
+        numberOfEmployees: { '@type': 'QuantitativeValue', value: BUSINESS.teamSize },
         sameAs: [BUSINESS.mapsUrl, BUSINESS.gbpUrl, ...BUSINESS.socialUrls],
         contactPoint: {
           '@type': 'ContactPoint',

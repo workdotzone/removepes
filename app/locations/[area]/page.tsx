@@ -50,7 +50,7 @@ export async function generateMetadata({
   const label = placeLabel(location);
   return pageMetadata({
     title: titleFor(label),
-    description: `Pest control in ${label}: cockroach, termite, bed bug, rodent & mosquito treatment. Same-day visit, free inspection. Call ${BUSINESS.phoneDisplay}.`,
+    description: `Pest control in ${label}: cockroach, termite, bed bug, rodent & mosquito treatment. ${location.region === 'outstation' ? 'Visits by appointment' : 'Same-day visit'}, free inspection. Call ${BUSINESS.phoneDisplay}.`,
     path: `/locations/${area}`,
     keywords: [
       `pest control ${location.name}`,
@@ -84,14 +84,17 @@ export default async function LocationPage({
   const city = cityOf(location);
   const nearby = nearbyLocations(area);
   const path = `/locations/${area}`;
+  // Places outside the Mumbai region are visited by appointment, not the same day.
+  const sameDay = location.region !== 'outstation';
 
   const faqs = [
-    { q: `Do you provide pest control in ${location.name}?`, a: `Yes. RemovePest provides pest control across ${label}. ${location.description} Same-day and next-day appointments are available — call ${BUSINESS.phoneDisplay}.` },
+    { q: `Do you provide pest control in ${location.name}?`, a: `Yes. RemovePest provides pest control across ${label}. ${location.description} ${sameDay ? 'Same-day and next-day appointments are available' : 'Visits are scheduled in advance'} — call ${BUSINESS.phoneDisplay}.` },
+    { q: `Do you have an office in ${location.name}?`, a: `Our office is in Bandra West, Mumbai, and you do not need to come to it. We have a team of about ${BUSINESS.teamSize} people, and a technician visits your home, office, shop or restaurant in ${location.name}${sameDay ? ', usually the same day you call' : ' on a date agreed with you'}.` },
     { q: `Which pests are most common in ${location.name}?`, a: `In ${location.name} and the wider ${region.label} area we most often treat ${region.commonPests.map((p) => p.pest.toLowerCase()).join(', ')}.` },
     { q: `How much does pest control cost in ${location.name}?`, a: 'General pest control starts from ₹500 for a small flat. The final price depends on property size, pest type and treatment method. We give a free inspection and a written quote with no hidden charges.' },
     { q: `Can pest control be done in a rented flat or housing society in ${location.name}?`, a: `Yes. We regularly service rented flats and housing societies in ${location.name}, and offer Annual Maintenance Contracts (AMC) for societies and building management.` },
     { q: `Do you provide pest control for restaurants and offices in ${location.name}?`, a: `Yes. We handle commercial pest control for restaurants, hotels, offices, hospitals and warehouses in ${location.name}, with FSSAI-compliant service reports for audits.` },
-    { q: `How do I book pest control in ${location.name}?`, a: `Call or WhatsApp ${BUSINESS.phoneDisplay}, or fill in the contact form. We are available 24/7 and offer same-day visits in ${location.name}.` },
+    { q: `How do I book pest control in ${location.name}?`, a: `Call or WhatsApp ${BUSINESS.phoneDisplay}, or fill in the contact form. We are available 24/7 and ${sameDay ? `offer same-day visits in ${location.name}` : 'will agree a visit date with you'}.` },
   ];
 
   const crumbs = [
@@ -124,7 +127,7 @@ export default async function LocationPage({
     },
   };
 
-  const summary = `Need pest control in ${label}? RemovePest treats cockroaches, termites, bed bugs, rodents, mosquitoes and other pests in homes, societies and businesses across ${location.name}. Visits are available the same day, inspection is free, and treatments start from ₹500. Call ${BUSINESS.phoneDisplay} (24/7).`;
+  const summary = `Need pest control in ${label}? RemovePest treats cockroaches, termites, bed bugs, rodents, mosquitoes and other pests in homes, societies and businesses across ${location.name}. ${sameDay ? `Our team of about ${BUSINESS.teamSize} people visits customers every day, so a technician can usually reach ${location.name} the same day` : 'Visits are scheduled in advance'}. Inspection is free, and treatments start from ₹500. Call ${BUSINESS.phoneDisplay} (24/7).`;
 
   return (
     <>
@@ -137,7 +140,7 @@ export default async function LocationPage({
 
       <HeroSection
         title={`Pest Control Services in ${label}`}
-        subtitle={`Professional pest management in ${location.name}. ${location.description} Same-day service available. Call ${BUSINESS.phoneDisplay} for a free inspection.`}
+        subtitle={`Professional pest management in ${location.name}. ${location.description} ${sameDay ? 'Same-day service available.' : 'Visits by appointment.'} Call ${BUSINESS.phoneDisplay} for a free inspection.`}
         showContactForm={true}
         heroImage="/images/hero/banner.png"
         heroImageAlt={`Pest control technician treating a home in ${location.name}`}
@@ -174,8 +177,12 @@ export default async function LocationPage({
             </div>
             <div className="text-center p-6">
               <div className="text-5xl mb-4" aria-hidden="true">⚡</div>
-              <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-2">Same-Day Service</h3>
-              <p className="text-gray-600 dark:text-gray-300">Emergency and same-day pest control across {location.name} — 24 hours, 7 days a week.</p>
+              <h3 className="text-xl font-bold text-blue-950 dark:text-white mb-2">{sameDay ? 'Same-Day Service' : 'Scheduled Visits'}</h3>
+              <p className="text-gray-600 dark:text-gray-300">
+                {sameDay
+                  ? `Emergency and same-day pest control across ${location.name} — 24 hours, 7 days a week.`
+                  : `Visits to ${location.name} are planned in advance. Call us any time to agree a date.`}
+              </p>
             </div>
           </div>
         </div>
@@ -278,7 +285,7 @@ export default async function LocationPage({
       <section className="py-16 bg-gradient-to-r from-blue-950 to-blue-900 dark:from-slate-900 dark:to-slate-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold mb-6">Book Pest Control in {location.name} Today</h2>
-          <p className="text-xl text-blue-100 mb-8">Free inspection. Same-day service across {label}.</p>
+          <p className="text-xl text-blue-100 mb-8">Free inspection. {sameDay ? `Same-day service across ${label}.` : 'Visits by appointment.'}</p>
           <div className="space-y-4 sm:space-y-0 sm:space-x-4 flex flex-col sm:flex-row justify-center">
             <a href={BUSINESS.phoneHref} className="bg-yellow-400 hover:bg-yellow-500 text-blue-950 font-bold py-3 px-8 rounded-lg transition inline-block">
               Call Now: {BUSINESS.phoneDisplay}

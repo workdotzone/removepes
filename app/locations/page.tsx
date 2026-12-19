@@ -50,7 +50,8 @@ export default function LocationsIndex() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="speakable-summary text-lg text-gray-700 dark:text-gray-200 leading-relaxed">
             Looking for pest control near you? RemovePest covers the whole Mumbai Metropolitan Region — South and Central
-            Mumbai, the Western and Eastern Suburbs, Thane, Navi Mumbai, Mira-Bhayandar and Vasai-Virar. Pick your area
+            Mumbai, the Western and Eastern Suburbs, Thane, Navi Mumbai, Mira-Bhayandar and Vasai-Virar. Our office is in Bandra West, and our team of about {BUSINESS.teamSize} people
+            travels to homes, offices, shops and restaurants every day, usually on the day you call. Pick your area
             below to see local pest problems, services and FAQs, or call {BUSINESS.phoneDisplay} to book a free inspection.
           </p>
         </div>
