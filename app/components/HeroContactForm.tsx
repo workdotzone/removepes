@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { sendEnquiry } from '../lib/enquiry';
 
 export default function HeroContactForm() {
   const [formData, setFormData] = useState({
@@ -24,19 +25,7 @@ export default function HeroContactForm() {
     setLoading(true);
     setError('');
     try {
-      const form = e.target as HTMLFormElement;
-      const data = new FormData(form);
-      data.append('access_key', 'ed52b2f5-6cd1-4aa2-96ed-f647fffc21ad');
-      data.append('subject', `New Lead: ${formData.service} — ${formData.name} (${formData.phone})`);
-      data.append('from_name', 'RemovePest Website');
-      data.append('redirect', 'false');
-
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: data,
-      });
-      const result = await res.json();
-      if (!result.success) throw new Error(result.message || 'Failed');
+      await sendEnquiry(e.currentTarget);
       setSubmitted(true);
       setFormData({ name: '', email: '', phone: '', service: 'Cockroach Control' });
     } catch {
@@ -56,6 +45,8 @@ export default function HeroContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Hidden from people; spam bots fill it in and are ignored. */}
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           <div>
             <label htmlFor="hero-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               Full Name *

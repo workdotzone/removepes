@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
       { source: '/images/hero/banner.webp', destination: '/images/hero/banner.png', permanent: true },
       { source: '/images/blog/house-mouse.jpg', destination: '/images/services/rodent-control.png', permanent: true },
 
+      // Old phone link that Google still crawls
+      { source: '/call', destination: '/contact', permanent: true },
+
       // Static pages
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/services.html', destination: '/services', permanent: true },

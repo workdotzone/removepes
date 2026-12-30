@@ -2,6 +2,7 @@
 
 import HeroSection from '../components/HeroSection';
 import { useState } from 'react';
+import { sendEnquiry } from '../lib/enquiry';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -26,19 +27,7 @@ export default function Contact() {
     setLoading(true);
     setError('');
     try {
-      const form = e.target as HTMLFormElement;
-      const data = new FormData(form);
-      data.append('access_key', 'ed52b2f5-6cd1-4aa2-96ed-f647fffc21ad');
-      data.append('subject', `New Lead: ${formData.service || 'Pest Control'} — ${formData.name} (${formData.phone})`);
-      data.append('from_name', 'RemovePest Website');
-      data.append('redirect', 'false');
-
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: data,
-      });
-      const result = await res.json();
-      if (!result.success) throw new Error(result.message || 'Failed');
+      await sendEnquiry(e.currentTarget);
       setSubmitted(true);
       setFormData({ name: '', email: '', phone: '', service: '', area: '', message: '' });
     } catch {
@@ -117,6 +106,8 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5 bg-gray-50 dark:bg-slate-800 p-8 rounded-2xl shadow-sm">
+          {/* Hidden from people; spam bots fill it in and are ignored. */}
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="contact-name" className="block text-gray-700 dark:text-gray-300 font-semibold mb-1.5 text-sm">Full Name *</label>
