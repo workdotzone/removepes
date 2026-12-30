@@ -8,7 +8,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { serviceData, serviceList } from '../../lib/services';
-import { locationsByRegion, regionOrder, regions } from '../../lib/locations';
+import { topLocationsByRegion, regionOrder, regions } from '../../lib/locations';
 import {
   AREAS_SERVED,
   BUSINESS,
@@ -275,7 +275,7 @@ export default async function ServicePage({
               <div key={r}>
                 <h3 className="font-bold text-blue-950 dark:text-white mb-2">{regions[r].label}</h3>
                 <ul className="space-y-1">
-                  {locationsByRegion(r).slice(0, 8).map((l) => (
+                  {topLocationsByRegion(r, 8).map((l) => (
                     <li key={l.slug}>
                       <Link href={`/locations/${l.slug}`} className="text-sm text-gray-600 dark:text-gray-300 hover:text-blue-600">
                         Pest control in {l.name}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { popularLocations } from '../lib/locations';
 
 export default function Footer() {
   return (
@@ -52,6 +53,7 @@ export default function Footer() {
               { label: 'Service Areas', href: '/locations' },
                 { label: 'Gallery', href: '/gallery' },
               { label: 'Blog', href: '/blog' },
+                { label: 'Pest Control Cost', href: '/blog/pest-control-cost-mumbai' },
                 { label: 'Contact Us', href: '/contact' },
               ].map((item) => (
                 <li key={item.href}>
@@ -121,6 +123,20 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+
+        {/* Popular areas */}
+        <nav aria-label="Popular service areas" className="mb-10">
+          <h2 className="text-white font-bold text-base mb-4 uppercase tracking-wider">Popular Areas We Serve</h2>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {popularLocations.map((l) => (
+              <li key={l.slug}>
+                <Link href={`/locations/${l.slug}`} className="inline-block py-1 text-gray-400 hover:text-yellow-400 transition text-sm">
+                  Pest control in {l.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Map + GMB Section */}
         <div className="mb-10 grid grid-cols-1 lg:grid-cols-2 gap-6 p-6 bg-blue-950/40 rounded-2xl border border-blue-800">

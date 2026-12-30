@@ -255,6 +255,21 @@ export function locationsByRegion(key: RegionKey) {
   return locations.filter((l) => l.region === key);
 }
 
+/** Busiest areas, linked from the footer of every page and listed first on service pages. */
+const popularSlugs = [
+  'andheri', 'bandra', 'borivali', 'kandivali', 'malad', 'goregaon', 'santacruz', 'vile-parle',
+  'mulund', 'ghatkopar', 'powai', 'chembur', 'kurla', 'dadar', 'worli', 'lower-parel', 'colaba',
+  'thane', 'dombivali', 'navi-mumbai', 'vashi', 'nerul', 'kharghar', 'mira-road', 'vasai', 'virar',
+];
+
+export const popularLocations = popularSlugs.map((slug) => locationMap[slug]);
+
+/** Areas of a region with the popular ones first. */
+export function topLocationsByRegion(key: RegionKey, limit: number) {
+  const popular = popularLocations.filter((l) => l.region === key);
+  return [...popular, ...locationsByRegion(key).filter((l) => !popular.includes(l))].slice(0, limit);
+}
+
 /** Other areas in the same region — used for "nearby areas" internal links. */
 export function nearbyLocations(slug: string, limit = 8) {
   const loc = locationMap[slug];
